@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eFootball Tournament | Play & Win Prizes</title>
+  <meta name="description" content="Join daily eFootball tournaments, play 1v1 matches, climb the leaderboard, and win real prizes." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top app-navbar">
+      <div class="container">
+        <a class="navbar-brand app-brand" href="#home">eFootball Tournament</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+            <li class="nav-item"><a class="nav-link" href="#tournaments">Tournaments</a></li>
+            <li class="nav-item"><a class="nav-link" href="#download">Download</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+              <a class="btn btn-primary btn-sm cta-small" href="#tournaments">Join Tournament</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero-section section-pad">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="eyebrow mb-2">Competitive Mobile Gaming Platform</p>
+            <h1 class="hero-title">Play eFootball Tournaments &amp; Win Prizes!</h1>
+            <p class="hero-subtitle mt-3">
+              Enter daily eFootball challenges, compete in 1v1 battles, and rise to the top of the leaderboard.
+              Fast matchmaking, fair rules, and real rewards.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#" class="btn btn-accent btn-lg">Download APK</a>
+              <a href="#" class="btn btn-outline-light btn-lg">Get on Play Store</a>
+            </div>
+            <div class="mt-3">
+              <a href="#tournaments" class="btn btn-primary btn-lg">Join Tournament Now</a>
+            </div>
+
+            <div class="countdown-card mt-4">
+              <p class="mb-2 countdown-label">Next Mega Tournament Starts In:</p>
+              <div id="countdown" class="countdown-grid" data-target-date="2026-03-20T20:00:00">
+                <div><span id="days">00</span><small>Days</small></div>
+                <div><span id="hours">00</span><small>Hours</small></div>
+                <div><span id="minutes">00</span><small>Minutes</small></div>
+                <div><span id="seconds">00</span><small>Seconds</small></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-media">
+              <img src="https://placehold.co/1000x620/0f172a/f8fafc?text=eFootball+Tournament+Banner" class="img-fluid rounded-4" alt="eFootball Tournament app banner placeholder" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section-pad">
+      <div class="container">
+        <div class="section-heading text-center mb-5">
+          <p class="eyebrow mb-2">What You Get</p>
+          <h2>Main Features</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-4">
+            <article class="feature-card">
+              <h3>Daily Tournaments</h3>
+              <p>Fresh competitions every day with different formats and reward tiers.</p>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <article class="feature-card">
+              <h3>1v1 Match Mode</h3>
+              <p>Fair one-on-one battles with quick room creation and verified results.</p>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <article class="feature-card">
+              <h3>Leaderboard System</h3>
+              <p>Track rankings globally and by season to show your true skill level.</p>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-6">
+            <article class="feature-card">
+              <h3>Prize Pool</h3>
+              <p>Win cash prizes, vouchers, and special in-app rewards in top events.</p>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-6">
+            <article class="feature-card">
+              <h3>Smart Notifications</h3>
+              <p>Get instant updates for match times, score confirmations, and new tournaments.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tournaments" class="section-pad section-contrast">
+      <div class="container">
+        <div class="section-heading text-center mb-5">
+          <p class="eyebrow mb-2">Compete</p>
+          <h2>Ongoing &amp; Upcoming Tournaments</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="panel-box h-100">
+              <h3 class="mb-3">Tournament List</h3>
+              <ul class="list-group custom-list-group">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Daily Knockout Cup
+                  <span class="badge text-bg-success">Live</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Weekend Pro League
+                  <span class="badge text-bg-warning">Starts Friday</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Ramadan Special Championship
+                  <span class="badge text-bg-info">Registration Open</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="panel-box h-100">
+              <h3 class="mb-3">Rules &amp; Regulations</h3>
+              <ul class="rules-list">
+                <li>Only registered players with valid usernames can participate.</li>
+                <li>Each match is best-of-1 unless stated otherwise in event details.</li>
+                <li>Late by more than 10 minutes leads to automatic walkover.</li>
+                <li>Screenshot result submission is mandatory within 5 minutes after match.</li>
+                <li>Unsportsmanlike behavior results in point deductions or ban.</li>
+              </ul>
+
+              <h3 class="mt-4 mb-3">Match Schedule (Sample)</h3>
+              <div class="table-responsive">
+                <table class="table table-dark table-striped align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Event</th>
+                      <th>Date</th>
+                      <th>Time</th>
+                      <th>Mode</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Daily Knockout</td>
+                      <td>Mar 10, 2026</td>
+                      <td>8:00 PM</td>
+                      <td>1v1</td>
+                    </tr>
+                    <tr>
+                      <td>Weekend Pro League</td>
+                      <td>Mar 13, 2026</td>
+                      <td>9:30 PM</td>
+                      <td>1v1</td>
+                    </tr>
+                    <tr>
+                      <td>Mega Cup Finals</td>
+                      <td>Mar 20, 2026</td>
+                      <td>10:00 PM</td>
+                      <td>1v1 BO3</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section-pad">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <div class="section-heading mb-3">
+              <p class="eyebrow mb-2">Get The App</p>
+              <h2>Download eFootball Tournament</h2>
+            </div>
+            <p class="mb-4">Install the app and start competing in minutes. Available via direct APK and Google Play Store.</p>
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="#" class="btn btn-accent">Download Android APK</a>
+              <a href="#" class="btn btn-primary">Open Play Store</a>
+            </div>
+            <div class="install-guide">
+              <h3>Quick Installation Guide</h3>
+              <ol class="mb-0">
+                <li>Tap Download APK.</li>
+                <li>Allow installation from unknown sources if prompted.</li>
+                <li>Install and open the app.</li>
+                <li>Create your profile and join your first tournament.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <img src="https://placehold.co/900x650/102a43/e0fbfc?text=App+Screenshots" class="img-fluid rounded-4 shadow-lg" alt="App screenshot collage placeholder" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section-pad section-contrast">
+      <div class="container">
+        <div class="section-heading text-center mb-5">
+          <p class="eyebrow mb-2">Preview</p>
+          <h2>App Screenshot Gallery</h2>
+        </div>
+        <div class="row g-3 gallery-grid">
+          <div class="col-6 col-md-4"><img src="https://placehold.co/640x960/1b1f3b/f4f4f4?text=Screen+1" alt="App screen 1 placeholder" class="img-fluid rounded-3" /></div>
+          <div class="col-6 col-md-4"><img src="https://placehold.co/640x960/0a9396/f4f4f4?text=Screen+2" alt="App screen 2 placeholder" class="img-fluid rounded-3" /></div>
+          <div class="col-6 col-md-4"><img src="https://placehold.co/640x960/ee9b00/1b1b1b?text=Screen+3" alt="App screen 3 placeholder" class="img-fluid rounded-3" /></div>
+          <div class="col-6 col-md-4"><img src="https://placehold.co/640x960/9b2226/f4f4f4?text=Screen+4" alt="App screen 4 placeholder" class="img-fluid rounded-3" /></div>
+          <div class="col-6 col-md-4"><img src="https://placehold.co/640x960/005f73/f4f4f4?text=Screen+5" alt="App screen 5 placeholder" class="img-fluid rounded-3" /></div>
+          <div class="col-6 col-md-4"><img src="https://placehold.co/640x960/3a0ca3/f4f4f4?text=Screen+6" alt="App screen 6 placeholder" class="img-fluid rounded-3" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section-pad">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <div class="section-heading mb-3">
+              <p class="eyebrow mb-2">Who We Are</p>
+              <h2>About Us</h2>
+            </div>
+            <p>
+              We are a small team of competitive gamers and product builders who wanted a clean, reliable way for mobile players
+              to join fair eFootball tournaments.
+            </p>
+            <p>
+              This app was created to remove friction from registration, match scheduling, and result reporting while keeping competition transparent and fun.
+            </p>
+            <p class="mb-0"><strong>Contact:</strong> support@efootballtournament.app</p>
+          </div>
+          <div class="col-lg-6">
+            <div class="about-card">
+              <h3>Why Players Choose Us</h3>
+              <ul class="mb-0">
+                <li>Fast, mobile-first experience</li>
+                <li>Verified results and anti-cheat checks</li>
+                <li>Consistent tournament calendar</li>
+                <li>Reward-focused competitive ecosystem</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section-pad section-contrast">
+      <div class="container">
+        <div class="section-heading text-center mb-5">
+          <p class="eyebrow mb-2">Need Help?</p>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="accordion custom-accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                How do I join a tournament?
+              </button>
+            </h2>
+            <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Install the app, create your profile, open the Tournaments tab, and tap Join on any open event.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                How are winners verified?
+              </button>
+            </h2>
+            <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Winners are verified through screenshot submissions, in-app logs, and organizer review.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                When are prizes distributed?
+              </button>
+            </h2>
+            <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Prize payouts are processed after result verification, usually within 24 to 72 hours.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-pad">
+      <div class="container">
+        <div class="section-heading text-center mb-5">
+          <p class="eyebrow mb-2">Reach Out</p>
+          <h2>Contact Us</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="panel-box h-100">
+              <h3>Official Channels</h3>
+              <ul class="contact-links mt-3 mb-0">
+                <li><a href="mailto:support@efootballtournament.app">Email: support@efootballtournament.app</a></li>
+                <li><a href="#">WhatsApp: +00 123 456 7890</a></li>
+                <li><a href="#">Telegram: @efootballtournament</a></li>
+                <li><a href="#">Facebook: fb.com/efootballtournament</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <form id="contactForm" class="panel-box">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="name">Name</label>
+                  <input type="text" class="form-control" id="name" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="email">Email</label>
+                  <input type="email" class="form-control" id="email" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="subject">Subject</label>
+                  <input type="text" class="form-control" id="subject" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="message">Message</label>
+                  <textarea class="form-control" id="message" rows="5" required></textarea>
+                </div>
+                <div class="col-12 d-flex flex-wrap gap-3 align-items-center">
+                  <button type="submit" class="btn btn-primary">Send Message</button>
+                  <p id="formStatus" class="mb-0 small text-success" aria-live="polite"></p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <p class="mb-0">&copy; 2026 eFootball Tournament. All rights reserved.</p>
+      <div class="d-flex gap-3">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-conditions.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

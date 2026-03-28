@@ -1,0 +1,174 @@
+% ╔══════════════════════════════════════════════════════════════════════╗
+% ║  methodology_figure.tex                                             ║
+% ║  Drop-in replacement for the Methodology figure in the IEEE paper.  ║
+% ║                                                                      ║
+% ║  USAGE — paste this inside your main .tex where the old figure was: ║
+% ║                                                                      ║
+% ║    \input{methodology_figure}                                       ║
+% ║                                                                      ║
+% ║  Required packages (add to preamble if not already there):          ║
+% ║    \usepackage{tikz}                                                ║
+% ║    \usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,     ║
+% ║      fit,positioning,shadows.blur,shapes.geometric,backgrounds}     ║
+% ╚══════════════════════════════════════════════════════════════════════╝
+
+% ─── colours (prefixed to avoid clashes) ─────────────────────────────
+\definecolor{mfNavy}{HTML}{0D1B2A}
+\definecolor{mfBlue}{HTML}{1B4F72}
+\definecolor{mfSky}{HTML}{2E86DE}
+\definecolor{mfSkyLt}{HTML}{D6EAF8}
+\definecolor{mfGray}{HTML}{566573}
+\definecolor{mfGrayLt}{HTML}{EAECEE}
+\definecolor{mfTeal}{HTML}{117A65}
+\definecolor{mfAmber}{HTML}{B9770E}
+\definecolor{mfOr}{HTML}{CA6F1E}
+\definecolor{mfOrLt}{HTML}{FDF2E9}
+\definecolor{mfGr}{HTML}{1E8449}
+\definecolor{mfGrLt}{HTML}{EAFAF1}
+\definecolor{mfVi}{HTML}{7D3C98}
+\definecolor{mfViLt}{HTML}{F4ECF7}
+\definecolor{mfRed}{HTML}{922B21}
+\definecolor{mfRedLt}{HTML}{FADBD8}
+\definecolor{mfResN}{HTML}{1A5276}
+\definecolor{mfArr}{HTML}{7F8C8D}
+
+\begin{figure*}[!htb]
+\centering
+\resizebox{\textwidth}{!}{%  ← scales the whole diagram to text width
+\begin{tikzpicture}[
+  >={Stealth[length=4.5pt, width=3.5pt]},
+  node distance=0.50cm and 0.30cm,
+  every node/.style={font=\sffamily\footnotesize},
+  wB/.style={rectangle,rounded corners=4pt,minimum width=15cm,minimum height=0.90cm,
+             font=\sffamily\small\bfseries,align=center,text=white,
+             blur shadow={shadow blur steps=5,shadow xshift=0.4pt,shadow yshift=-0.6pt}},
+  cB/.style={rectangle,rounded corners=3pt,minimum width=3.20cm,minimum height=0.75cm,
+             font=\sffamily\scriptsize,align=center,
+             blur shadow={shadow blur steps=3,shadow xshift=0.3pt,shadow yshift=-0.4pt}},
+  mC/.style={rectangle,rounded corners=4pt,minimum width=2.50cm,minimum height=2.00cm,
+             font=\sffamily\scriptsize,align=center,
+             blur shadow={shadow blur steps=3,shadow xshift=0.3pt,shadow yshift=-0.4pt}},
+  tB/.style={rectangle,rounded corners=2pt,minimum width=2.50cm,minimum height=0.40cm,
+             font=\sffamily\scriptsize\bfseries,align=center,text=white},
+  eC/.style={rectangle,rounded corners=3pt,minimum width=3.70cm,minimum height=1.05cm,
+             font=\sffamily\scriptsize,align=center,
+             blur shadow={shadow blur steps=3,shadow xshift=0.3pt,shadow yshift=-0.3pt}},
+  a/.style={->,line width=0.85pt,color=mfArr},
+  aB/.style={->,line width=1.2pt,color=mfNavy},
+  bS/.style={decorate,decoration={brace,amplitude=5pt,raise=3pt},
+             line width=0.55pt,color=mfArr}
+]
+
+% === ROW 1 — DATA COLLECTION ========================================
+\node[wB,fill=mfGray](D){DATA COLLECTION --- Four Hourly Electricity Demand Datasets};
+\node[cB,fill=mfGrayLt,text=mfGray,below=0.38cm of D.south west,anchor=north west,xshift=0.25cm]
+  (d1){\textbf{Dataset 1}\\[1pt]Electricity\\Demand Data};
+\node[cB,fill=mfGrayLt,text=mfGray,right=0.45cm of d1]
+  (d2){\textbf{Dataset 2}\\[1pt]Consumption \&\\Energy Sources};
+\node[cB,fill=mfGrayLt,text=mfGray,right=0.45cm of d2]
+  (d3){\textbf{Dataset 3}\\[1pt]Load with\\Weather Features};
+\node[cB,fill=mfGrayLt,text=mfGray,right=0.45cm of d3]
+  (d4){\textbf{Dataset 4}\\[1pt]Historical\\Demand Records};
+
+% === ROW 2 — PREPROCESSING ==========================================
+\node[wB,fill=mfSky,below=0.60cm of d2.south east,anchor=north,xshift=0.22cm]
+  (P){DATA PREPROCESSING};
+\node[cB,fill=mfSkyLt,text=mfBlue,below=0.33cm of P.south west,anchor=north west,xshift=1.50cm]
+  (p1){\textbf{Cleaning}\\Missing-Value Handling};
+\node[cB,fill=mfSkyLt,text=mfBlue,right=0.60cm of p1]
+  (p2){\textbf{DateTime Indexing}\\Chronological Ordering};
+\node[cB,fill=mfSkyLt,text=mfBlue,right=0.60cm of p2]
+  (p3){\textbf{Min-Max Scaling}\\Normalization (LSTM)};
+
+% === ROW 3 — SPLIT ===================================================
+\node[wB,fill=mfTeal,below=0.60cm of p2.south,anchor=north]
+  (S){CHRONOLOGICAL TRAIN--TEST SPLIT\quad{\normalfont\normalsize(80\% Training\;\textbar\;20\% Testing)}};
+
+% === ROW 4 — FEATURE ENGINEERING ====================================
+\node[wB,fill=mfAmber,below=0.50cm of S]
+  (F){FEATURE ENGINEERING --- Lag-Based Supervised Transformation\;(24-hour window)};
+
+% === ROW 5 — MODEL TRAINING =========================================
+\node[wB,fill=mfNavy,minimum height=1.00cm,below=0.60cm of F]
+  (M){\large MODEL TRAINING \;\&\; FORECASTING};
+
+% category tags
+\node[tB,fill=mfOr, below=0.45cm of M.south west,anchor=north west,xshift=0.68cm](tS){STATISTICAL};
+\node[tB,fill=mfGr, below=0.45cm of M.south,anchor=north](tM){MACHINE LEARNING};
+\node[tB,fill=mfVi, below=0.45cm of M.south east,anchor=north east,xshift=-0.68cm](tD){DEEP LEARNING};
+
+% Statistical models
+\node[mC,fill=mfOrLt,draw=mfOr!40,line width=0.4pt,text=mfOr,
+      below=0.30cm of tS.south west,anchor=north west,xshift=-0.62cm]
+  (ar){\textbf{\normalsize ARIMA}\\[3pt]$ARIMA(p,\,d,\,q)$\\[1pt]Autoregressive\\+ Differencing\\+ Moving Average};
+\node[mC,fill=mfOrLt,draw=mfOr!40,line width=0.4pt,text=mfOr,right=0.32cm of ar]
+  (hw){\textbf{\normalsize Holt-Winters}\\[3pt]Triple Exponential\\Smoothing\\[1pt]Level + Trend\\+ Seasonal};
+
+% ML models
+\node[mC,fill=mfGrLt,draw=mfGr!40,line width=0.4pt,text=mfGr,right=0.50cm of hw]
+  (pr){\textbf{\normalsize Prophet}\\[3pt]$y(t)\!=\!g(t)\!+\!s(t)\!+\!\epsilon_t$\\[1pt]Trend + Seasonal\\Additive Model};
+\node[mC,fill=mfGrLt,draw=mfGr!40,line width=0.4pt,text=mfGr,right=0.32cm of pr]
+  (xg){\textbf{\normalsize XGBoost}\\[3pt]Gradient Boosted\\Decision Trees\\[1pt]Lag Features\\(24-h inputs)};
+
+% DL model
+\node[mC,fill=mfViLt,draw=mfVi!40,line width=0.4pt,text=mfVi,right=0.50cm of xg]
+  (ls){\textbf{\normalsize LSTM}\\[3pt]Recurrent Neural\\Network\\[1pt]Input / Forget /\\Output Gates};
+
+% braces
+\draw[bS,color=mfOr!70]([yshift=-3pt]ar.south west)--([yshift=-3pt]hw.south east)
+  node[midway,below=9pt,font=\sffamily\tiny\itshape,text=mfOr]{Linear \& Seasonal Patterns};
+\draw[bS,color=mfGr!70]([yshift=-3pt]pr.south west)--([yshift=-3pt]xg.south east)
+  node[midway,below=9pt,font=\sffamily\tiny\itshape,text=mfGr]{Non-linear \& Complex Interactions};
+\draw[bS,color=mfVi!70]([yshift=-3pt]ls.south west)--([yshift=-3pt]ls.south east)
+  node[midway,below=9pt,font=\sffamily\tiny\itshape,text=mfVi]{Long-term Temporal Memory};
+
+% === ROW 6 — PREDICTION =============================================
+\coordinate(bm)at($(ar.south)!0.5!(ls.south)+(0,-1.10)$);
+\node[wB,fill=mfNavy!80,anchor=north]at(bm)
+  (PR){FORECASTED ELECTRICITY DEMAND\quad{\normalfont(Testing Period Predictions)}};
+
+% === ROW 7 — EVALUATION =============================================
+\node[wB,fill=mfRed,below=0.50cm of PR](E){PERFORMANCE EVALUATION};
+\node[eC,fill=mfRedLt,text=mfRed,below=0.32cm of E.south west,anchor=north west,xshift=1.00cm]
+  (mae){\textbf{MAE}\\[2pt]$\displaystyle\frac{1}{n}\sum_{i=1}^{n}\bigl|y_i-\hat{y}_i\bigr|$};
+\node[eC,fill=mfRedLt,text=mfRed,right=0.50cm of mae]
+  (rmse){\textbf{RMSE}\\[2pt]$\displaystyle\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^{2}}$};
+\node[eC,fill=mfRedLt,text=mfRed,right=0.50cm of rmse]
+  (mape){\textbf{MAPE}\\[2pt]$\displaystyle\frac{100}{n}\sum_{i=1}^{n}\!\left|\frac{y_i-\hat{y}_i}{y_i}\right|$};
+
+% === ROW 8 — RESULTS ================================================
+\node[wB,fill=mfResN,below=0.50cm of rmse.south,anchor=north]
+  (R){COMPARATIVE ANALYSIS \;\&\; RESULTS};
+
+% ═══ ARROWS ═════════════════════════════════════════════════════════
+\foreach\x in{d1,d2,d3,d4}{\draw[a](D.south-|\x)--(\x.north);}
+\foreach\x in{d1,d2,d3,d4}{\draw[a](\x.south)--(\x.south|-P.north);}
+\foreach\x in{p1,p2,p3}{\draw[a](P.south-|\x)--(\x.north);}
+\foreach\x in{p1,p2,p3}{\draw[a](\x.south)--(\x.south|-S.north);}
+\draw[aB](S.south)--(F.north);
+\draw[aB](F.south)--(M.north);
+\draw[a](M.south-|tS)--(tS.north);
+\draw[a](M.south-|tM)--(tM.north);
+\draw[a](M.south-|tD)--(tD.north);
+\draw[a]([xshift=-9pt]tS.south)--(ar.north);
+\draw[a]([xshift=9pt]tS.south)--(hw.north);
+\draw[a]([xshift=-9pt]tM.south)--(pr.north);
+\draw[a]([xshift=9pt]tM.south)--(xg.north);
+\draw[a](tD.south)--(ls.north);
+\foreach\m in{ar,hw,pr,xg,ls}{\draw[a](\m.south)++(0,-0.38)--(\m.south|-PR.north);}
+\draw[aB](PR.south)--(E.north);
+\foreach\e in{mae,rmse,mape}{\draw[a](E.south-|\e)--(\e.north);}
+\foreach\e in{mae,rmse,mape}{\draw[a](\e.south)--(\e.south|-R.north);}
+
+% ═══ BACKGROUND SHADING ════════════════════════════════════════════
+\begin{scope}[on background layer]
+  \node[fit=(tS)(ar)(hw),fill=mfOr!5,draw=mfOr!15,rounded corners=7pt,inner sep=5pt]{};
+  \node[fit=(tM)(pr)(xg),fill=mfGr!5,draw=mfGr!15,rounded corners=7pt,inner sep=5pt]{};
+  \node[fit=(tD)(ls),    fill=mfVi!5,draw=mfVi!15,rounded corners=7pt,inner sep=5pt]{};
+\end{scope}
+
+\end{tikzpicture}%
+}% end resizebox
+\caption{Proposed Forecasting Framework: Comparative methodology for electricity demand prediction using Statistical, Machine Learning, and Deep Learning models.}
+\label{fig:Methodology}
+\end{figure*}

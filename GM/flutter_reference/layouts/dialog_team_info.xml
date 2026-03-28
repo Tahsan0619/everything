@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/mainLayout" android:background="@drawable/bg" android:layout_width="fill_parent" android:layout_height="fill_parent" android:minWidth="@dimen/dialog_fullscreen_width"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_gravity="fill_vertical" android:orientation="vertical" android:id="@id/mainView" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <RelativeLayout android:id="@id/topView" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_alignParentTop="true" android:layout_centerHorizontal="false">
+            <LinearLayout android:gravity="center" android:background="@layout/shape_header_background" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="2.0dip">
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:gravity="center" android:layout_gravity="center" android:id="@id/nation" android:layout_width="@dimen/callups_flag_size" android:layout_height="@dimen/callups_flag_size" />
+                    <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_16" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/name" android:paddingLeft="@dimen/callups_flag_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+        <RelativeLayout android:id="@id/centerView" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_below="@id/topView">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <ListView android:orientation="horizontal" android:id="@id/squadLV" android:background="@layout/shape_background_transparent" android:layout_width="fill_parent" android:layout_height="fill_parent" android:listSelector="@layout/whole_list_bg" android:scrollingCache="false" android:cacheColorHint="#00000000" />
+            </LinearLayout>
+        </RelativeLayout>
+    </RelativeLayout>
+</LinearLayout>

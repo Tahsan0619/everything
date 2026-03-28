@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent" android:weightSum="11.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center" android:id="@id/emblem" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="2.0" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:paddingLeft="10.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="9.0">
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="left" android:layout_gravity="center_vertical" android:id="@id/teamName" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="left" android:layout_gravity="center_vertical" android:id="@id/teamInfo" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+</LinearLayout>

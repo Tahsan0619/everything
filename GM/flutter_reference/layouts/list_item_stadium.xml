@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent" android:weightSum="5.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_14" android:textColor="#ffffffff" android:gravity="left" android:layout_gravity="left" android:id="@id/city" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="2.0" />
+    <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_14" android:textColor="#ffffffff" android:gravity="left" android:layout_gravity="left" android:id="@id/capacity" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="2.0" />
+    <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_14" android:textColor="#ffffffff" android:gravity="left" android:layout_gravity="left" android:id="@id/completedYear" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+</LinearLayout>

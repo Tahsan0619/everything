@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="@dimen/list_item_squad_height" android:weightSum="23.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="13.0">
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="10.0">
+            <LinearLayout android:gravity="center" android:id="@id/nationLL" android:layout_width="0.0dip" android:layout_height="@dimen/list_item_squad_flag_height" android:layout_weight="1.0">
+                <ImageView android:layout_gravity="center" android:id="@id/nation" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_16" android:textColor="#ffffffff" android:gravity="center_vertical" android:layout_gravity="center|left" android:id="@id/name" android:paddingLeft="@dimen/margin_4dp" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="9.0" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="10.0">
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="left" android:id="@id/position" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <ViewFlipper android:layout_gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_marginLeft="@dimen/margin_4dp" android:layout_weight="9.0">
+                <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="left" android:layout_gravity="left" android:id="@id/info" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            </ViewFlipper>
+        </LinearLayout>
+    </LinearLayout>
+    <ViewFlipper android:id="@id/parametersVf" android:layout_width="0.0dip" android:layout_height="@dimen/list_item_squad_height" android:layout_weight="2.0">
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textStyle="bold" android:gravity="center" android:layout_gravity="center" android:id="@id/tacklingParameter" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textStyle="bold" android:gravity="center" android:layout_gravity="center" android:id="@id/strengthParameter" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textStyle="bold" android:gravity="center" android:layout_gravity="center" android:id="@id/headingParameter" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textStyle="bold" android:gravity="center" android:layout_gravity="center" android:id="@id/passingParameter" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textStyle="bold" android:gravity="center" android:layout_gravity="center" android:id="@id/crossingParameter" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textStyle="bold" android:gravity="center" android:layout_gravity="center" android:id="@id/techniqueParameter" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textStyle="bold" android:gravity="center" android:layout_gravity="center" android:id="@id/agilityParameter" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textStyle="bold" android:gravity="center" android:layout_gravity="center" android:id="@id/shootingParameter" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textStyle="bold" android:gravity="center" android:layout_gravity="center" android:id="@id/charismaParameter" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </ViewFlipper>
+    <ViewFlipper android:id="@id/vf" android:layout_width="0.0dip" android:layout_height="@dimen/list_item_squad_height" android:layout_weight="8.0">
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/shots" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/dribbling" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/tackling" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/passes" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/diving" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/cornerKicks" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/farFreeKicks" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/closeFreeKicks" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/penaltyKicks" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/captain" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </ViewFlipper>
+</LinearLayout>

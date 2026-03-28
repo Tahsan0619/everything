@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingTop="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:paddingRight="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="2.0dip" android:weightSum="2.0">
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textColor="#ffffffff" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/federation" android:layout_weight="1.0" />
+            <LinearLayout android:orientation="horizontal" android:paddingTop="3.0dip" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                <ProgressBar android:layout_gravity="center" android:id="@id/federation" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxHeight="@dimen/main_menu_confidence_bar_height" android:progress="50" android:indeterminate="false" android:progressDrawable="@drawable/progressbar_green" android:minHeight="@dimen/main_menu_confidence_bar_height" style="?android:progressBarStyleHorizontal" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:paddingRight="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="2.0dip" android:weightSum="2.0">
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textColor="#ffffffff" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/fans" android:layout_weight="1.0" />
+            <LinearLayout android:orientation="horizontal" android:paddingTop="3.0dip" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                <ProgressBar android:layout_gravity="center" android:id="@id/fans" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxHeight="@dimen/main_menu_confidence_bar_height" android:progress="50" android:indeterminate="false" android:progressDrawable="@drawable/progressbar_green" android:minHeight="@dimen/main_menu_confidence_bar_height" style="?android:progressBarStyleHorizontal" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:paddingRight="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="2.0dip" android:weightSum="2.0">
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textColor="#ffffffff" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/players" android:layout_weight="1.0" />
+            <LinearLayout android:orientation="horizontal" android:paddingTop="3.0dip" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                <ProgressBar android:layout_gravity="center" android:id="@id/players" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxHeight="@dimen/main_menu_confidence_bar_height" android:progress="50" android:indeterminate="false" android:progressDrawable="@drawable/progressbar_green" android:minHeight="@dimen/main_menu_confidence_bar_height" style="?android:progressBarStyleHorizontal" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:paddingRight="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="2.0dip" android:weightSum="2.0">
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textColor="#ffffffff" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/media" android:layout_weight="1.0" />
+            <LinearLayout android:orientation="horizontal" android:paddingTop="3.0dip" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                <ProgressBar android:layout_gravity="center" android:id="@id/media" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxHeight="@dimen/main_menu_confidence_bar_height" android:progress="50" android:indeterminate="false" android:progressDrawable="@drawable/progressbar_green" android:minHeight="@dimen/main_menu_confidence_bar_height" style="?android:progressBarStyleHorizontal" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

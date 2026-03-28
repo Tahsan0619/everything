@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+vendor/
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Build outputs (Flutter, etc.)
+**/build/
+dist/
+.next/
+.nuxt/
+.parcel-cache/
+
+# Large binary files (GitHub 100MB limit)
+*.safetensors
+*.apk
+*.xapk
+*.ipa
+*.aab
+
+# ML model files
+*.bin
+*.h5
+*.ckpt
+*.pt
+*.pth
+
+# Tools (not your code)
+GM/jadx/
+GM/jadx_output/
+GM/jadx_output_full/
+GM/apktool_output/
+
+# IDE
+.idea/
+.vs/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Temp
+_temp_apk/
+Extracted_XAPK/
+*.tmp
+*.log
+
+# Caches
+.cache/
+.pytest_cache/
+.mypy_cache/
+
+# Archives (keep extracted content only)
+*.zip
+
+# Environment
+.env
+*.env.local

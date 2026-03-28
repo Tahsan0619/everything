@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/mainLayout" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:background="@layout/shape_header_background" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="1.0dip" android:weightSum="9.0">
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/header_text_size" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:id="@id/time" android:layout_width="0.0dip" android:layout_height="wrap_content" android:shadowColor="#ff000000" android:shadowDx="1.0" android:shadowDy="1.0" android:shadowRadius="2.0" android:layout_weight="9.0" />
+    </LinearLayout>
+    <TabHost android:id="@android:id/tabhost" android:background="@layout/shape_background" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TabWidget android:orientation="horizontal" android:id="@android:id/tabs" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="0.0" />
+            <FrameLayout android:id="@android:id/tabcontent" android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="0.0" />
+            <androidx.viewpager.widget.ViewPager android:id="@id/pager" android:layout_width="fill_parent" android:layout_height="@dimen/main_menu_viewpager_size" />
+        </LinearLayout>
+    </TabHost>
+    <ViewFlipper android:id="@id/viewFlipper" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/continueButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="fill_parent" android:layout_height="@dimen/main_menu_button_height" android:layout_marginLeft="1.0dip" android:layout_marginRight="1.0dip" android:text="@string/continueString" android:drawableTop="@drawable/match" style="@style/button" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="2.0">
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/squadButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginRight="1.0dip" android:text="@string/squad" android:drawableTop="@drawable/team" android:layout_weight="1.0" style="@style/button" />
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/u21Button" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginLeft="1.0dip" android:text="@string/u21" android:drawableTop="@drawable/u21" android:layout_weight="1.0" style="@style/button" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="2.0">
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/tacticsButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginRight="1.0dip" android:text="@string/tactics" android:drawableTop="@drawable/tactics" android:layout_weight="1.0" style="@style/button" />
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/trainingButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginLeft="1.0dip" android:text="@string/training" android:drawableTop="@drawable/training" android:layout_weight="1.0" style="@style/button" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="2.0">
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/opponentsButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginRight="1.0dip" android:text="@string/opponents" android:drawableTop="@drawable/opponents" android:layout_weight="1.0" style="@style/button" />
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/competitionsButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginLeft="1.0dip" android:text="@string/competitions" android:drawableTop="@drawable/competitions" android:layout_weight="1.0" style="@style/button" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="2.0">
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/friendliesButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginRight="1.0dip" android:text="@string/friendlies" android:drawableTop="@drawable/friendlies" android:layout_weight="1.0" style="@style/button" />
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/federationButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginLeft="1.0dip" android:text="@string/federation" android:drawableTop="@drawable/federation" android:layout_weight="1.0" style="@style/button" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="2.0">
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/jobOffersButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginRight="1.0dip" android:text="@string/jobOffers" android:drawableTop="@drawable/job_offers" android:layout_weight="1.0" style="@style/button" />
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/worldRankingButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginLeft="1.0dip" android:text="@string/worldRanking" android:drawableTop="@drawable/records" android:layout_weight="1.0" style="@style/button" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="2.0">
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/statsButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginRight="1.0dip" android:text="@string/stats" android:drawableTop="@drawable/stats" android:layout_weight="1.0" style="@style/button" />
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/achievementsButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginLeft="1.0dip" android:text="@string/achievements" android:drawableTop="@drawable/achievements" android:layout_weight="1.0" style="@style/button" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="2.0">
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/settingsButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginRight="1.0dip" android:text="@string/settings" android:drawableTop="@drawable/settings" android:layout_weight="1.0" style="@style/button" />
+                        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/saveGameButton" android:background="@layout/shape_button" android:paddingTop="@dimen/main_menu_button_paddingtop" android:layout_width="0.0dip" android:layout_height="@dimen/main_menu_button_height" android:layout_marginLeft="1.0dip" android:text="@string/saveGame" android:drawableTop="@drawable/disc" android:layout_weight="1.0" style="@style/button" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <LinearLayout android:orientation="vertical" android:id="@id/competitionButtonsLayout" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            </ScrollView>
+        </LinearLayout>
+    </ViewFlipper>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:paddingRight="@dimen/list_item_country_padding" android:layout_width="wrap_content" android:layout_height="@dimen/list_item_country_height" android:weightSum="2.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:gravity="center" android:id="@id/teamFlag" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" />
+    <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_10" android:textColor="#ffffffff" android:gravity="center" android:id="@id/teamName" android:layout_width="0.0dip" android:layout_height="@dimen/list_item_country_height" android:layout_weight="1.0" />
+</LinearLayout>

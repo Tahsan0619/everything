@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/mainLayout" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@layout/shape_background" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_17" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/competition" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_14" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/groupStageDraw" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/hostYear" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/drawNextTeam" android:background="@layout/shape_button" android:layout_width="fill_parent" android:layout_height="@dimen/button_height" android:text="@string/drawNextTeam" style="@style/button" />
+    <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/drawAllTeams" android:background="@layout/shape_button" android:layout_width="fill_parent" android:layout_height="@dimen/button_height" android:text="@string/drawAllTeams" style="@style/button" />
+    <pl.mkrstudio.truefootballnm.views.CustomFontButton android:id="@id/continueButton" android:background="@layout/shape_button" android:layout_width="fill_parent" android:layout_height="@dimen/button_height" android:text="@string/continueString" style="@style/button" />
+    <ScrollView android:background="@layout/shape_background" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/groupsLinearLayout" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <View android:background="#ffaaaaaa" android:layout_width="fill_parent" android:layout_height="2.0dip" android:layout_marginTop="5.0dip" android:layout_marginBottom="5.0dip" />
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/potsLinearLayout" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="16.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:id="@id/date" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="4.0" />
+            <ImageView android:gravity="center" android:id="@id/homeFlag" android:layout_width="0.0dip" android:layout_height="@dimen/list_item_friendly_flag_height" android:layout_weight="1.0" />
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:id="@id/homeName" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="2.0" />
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:id="@id/result" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="2.0" />
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:id="@id/awayName" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="2.0" />
+            <ImageView android:gravity="center" android:id="@id/awayFlag" android:layout_width="0.0dip" android:layout_height="@dimen/list_item_friendly_flag_height" android:layout_weight="1.0" />
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_11" android:textColor="#ffffffff" android:gravity="center" android:id="@id/competition" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="4.0" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/scorers_layout" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/margin_4dp" android:weightSum="8.0">
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <ImageView android:layout_width="@dimen/list_item_fixture_overview_height" android:layout_height="@dimen/list_item_fixture_overview_height" android:src="@drawable/small_goals" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="7.0">
+                <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_10" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/scorers_text_view" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <LinearLayout android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="7.0">
+                <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_8" android:textColor="#ffffffff" android:id="@id/starting_lineup_text_view" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+        <View android:background="#ffcccccc" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+    </LinearLayout>
+</LinearLayout>

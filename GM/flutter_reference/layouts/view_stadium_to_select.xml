@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:background="@layout/selector_background_message" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_16" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/stadiumInfoTV" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/margin_10dp" />
+</LinearLayout>

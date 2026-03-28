@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent" android:weightSum="32.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:gravity="center" android:layout_gravity="left" android:id="@id/positions" android:layout_width="0.0dip" android:layout_height="@dimen/list_item_substitution_height" android:layout_weight="4.0" />
+    <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:gravity="center_vertical" android:layout_gravity="left" android:id="@id/name" android:paddingLeft="4.0dip" android:layout_width="0.0dip" android:layout_height="@dimen/list_item_substitution_height" android:layout_weight="20.0" />
+    <ViewFlipper android:id="@id/vf" android:layout_width="0.0dip" android:layout_height="@dimen/list_item_substitution_height" android:layout_weight="4.0">
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/skill" android:layout_width="fill_parent" android:layout_height="@dimen/list_item_substitution_height" />
+        <LinearLayout android:gravity="center" android:id="@id/shapeLL" android:layout_width="fill_parent" android:layout_height="@dimen/list_item_substitution_height">
+            <ImageView android:layout_gravity="center" android:id="@id/shape" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/otherPositions" android:layout_width="fill_parent" android:layout_height="@dimen/list_item_substitution_height" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/clubStatus" android:layout_width="fill_parent" android:layout_height="@dimen/list_item_substitution_height" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/value" android:layout_width="fill_parent" android:layout_height="@dimen/list_item_substitution_height" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/age" android:layout_width="fill_parent" android:layout_height="@dimen/list_item_substitution_height" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/capsGoals" android:layout_width="fill_parent" android:layout_height="@dimen/list_item_substitution_height" />
+        <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/morale" android:layout_width="fill_parent" android:layout_height="@dimen/list_item_substitution_height" />
+    </ViewFlipper>
+    <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_12" android:gravity="center" android:layout_gravity="center" android:id="@id/condition" android:layout_width="0.0dip" android:layout_height="@dimen/list_item_substitution_height" android:layout_weight="4.0" />
+</LinearLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/mainLayout" android:background="@layout/selector_background_message" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_18" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:id="@id/content" android:background="@layout/shape_border_background_transparent" android:padding="@dimen/margin_10dp" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/okLayout" android:layout_width="fill_parent" android:layout_height="@dimen/button_height" android:layout_marginTop="1.0dip" android:weightSum="4.0">
+        <pl.mkrstudio.truefootballnm.views.CustomFontButton android:textStyle="bold" android:id="@id/ok" android:background="@layout/shape_button" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/ok" android:layout_weight="4.0" style="@style/button2" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="horizontal" android:background="#ff000010" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center" android:id="@id/flag" android:layout_width="wrap_content" android:layout_height="@dimen/spinner_country_row_flag_height" android:layout_marginRight="3.0dip" />
+    <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_18" android:textStyle="bold" android:textColor="@drawable/white" android:layout_gravity="center" android:id="@id/nation" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</LinearLayout>

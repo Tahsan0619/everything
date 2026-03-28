@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/mainLayout" android:background="@layout/selector_background_message" android:layout_width="fill_parent" android:layout_height="fill_parent" android:minWidth="@dimen/dialog_width"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:background="@layout/shape_background" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_horizontal" android:layout_width="@dimen/assistant_face_size" android:layout_height="@dimen/assistant_face_size">
+            <ImageView android:id="@id/face" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:paddingLeft="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:id="@id/assistantTraining" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/assistantTrainingHelp" />
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:id="@id/assistantFederation" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/assistantFederationHelp" />
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:id="@id/assistantOpponents" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/opponentsDescription" />
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:id="@id/assistantHelpTactics" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/assistantHelpTactics" />
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:id="@id/fewThings" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="10.0dip" android:text="@string/fewThings" />
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:id="@id/assistantTactics1" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:id="@id/assistantTactics2" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/text_size_13" android:textColor="#ffffffff" android:id="@id/assistantTactics3" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

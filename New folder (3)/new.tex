@@ -1,0 +1,294 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[dvipsnames,svgnames,x11names]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, fit, positioning, shapes.geometric}
+
+\begin{document}
+
+% ── Methodology figure ──
+\definecolor{cData}{HTML}{3B6FA0}
+\definecolor{cDataLt}{HTML}{D6E7F5}
+\definecolor{cProc}{HTML}{D4760A}
+\definecolor{cProcLt}{HTML}{FCEBD4}
+\definecolor{cModel}{HTML}{2E7D52}
+\definecolor{cModelLt}{HTML}{D2EDDE}
+\definecolor{cEval}{HTML}{6B3FA0}
+\definecolor{cEvalLt}{HTML}{E4D8F4}
+\definecolor{dkgr}{HTML}{2D2D2D}
+\definecolor{mdgr}{HTML}{6C6C6C}
+
+\begin{tikzpicture}[
+  node distance=0.5cm,
+  >={Stealth[length=3pt,width=2.5pt]},
+  every node/.style={font=\sffamily, text=dkgr},
+  arr/.style={->, line width=0.45pt, color=mdgr},
+  darr/.style={->, line width=0.45pt, color=mdgr, dashed},
+]
+
+% ════════════════════════════════════════════════════════
+%  1. INPUT DATA SOURCES  (blue parallelograms)
+% ════════════════════════════════════════════════════════
+\node[font=\sffamily\small\bfseries, text=cData]
+  (secA) at (0,0) {1.\; Input Data Sources};
+
+\node[trapezium, trapezium left angle=80, trapezium right angle=80,
+      draw=cData, line width=0.45pt, fill=cDataLt,
+      font=\sffamily\small, align=center, inner sep=4pt,
+      minimum width=3.4cm, minimum height=1.15cm,
+      below=0.4cm of secA, xshift=-5.5cm]
+  (ds1) {\textbf{DS-1}\\[1pt]{\footnotesize Hourly electricity}\\[-1pt]{\footnotesize demand (kWh)}};
+\node[trapezium, trapezium left angle=80, trapezium right angle=80,
+      draw=cData, line width=0.45pt, fill=cDataLt,
+      font=\sffamily\small, align=center, inner sep=4pt,
+      minimum width=3.9cm, minimum height=1.15cm,
+      below=0.4cm of secA, xshift=-1.6cm]
+  (ds2) {\textbf{DS-2}\\[1pt]{\footnotesize Consumption \&}\\[-1pt]{\footnotesize generation mix}};
+\node[trapezium, trapezium left angle=80, trapezium right angle=80,
+      draw=cData, line width=0.45pt, fill=cDataLt,
+      font=\sffamily\small, align=center, inner sep=4pt,
+      minimum width=3.55cm, minimum height=1.15cm,
+      below=0.4cm of secA, xshift=2.4cm]
+  (ds3) {\textbf{DS-3}\\[1pt]{\footnotesize Load + weather}\\[-1pt]{\footnotesize covariates}};
+\node[trapezium, trapezium left angle=80, trapezium right angle=80,
+      draw=cData, line width=0.45pt, fill=cDataLt,
+      font=\sffamily\small, align=center, inner sep=4pt,
+      minimum width=3.2cm, minimum height=1.15cm,
+      below=0.4cm of secA, xshift=6.1cm]
+  (ds4) {\textbf{DS-4}\\[1pt]{\footnotesize Historical}\\[-1pt]{\footnotesize demand records}};
+
+% ════════════════════════════════════════════════════════
+%  2. DATA INTEGRATION  (orange)
+% ════════════════════════════════════════════════════════
+\node[rectangle, rounded corners=3pt,
+      draw=cProc, line width=0.45pt, fill=cProcLt,
+      font=\sffamily\small, align=center, inner sep=5pt,
+      minimum width=14.8cm, minimum height=0.85cm,
+      below=0.55cm of ds2.south east, anchor=north, xshift=1.6cm]
+  (integ) {Data merging, temporal alignment \& resampling to uniform hourly index};
+
+% ════════════════════════════════════════════════════════
+%  3. PREPROCESSING  (orange rounded boxes)
+% ════════════════════════════════════════════════════════
+\node[font=\sffamily\small\bfseries, text=cProc,
+      below=0.5cm of integ]
+  (secB) {2.\; Preprocessing};
+
+\node[rectangle, rounded corners=3pt,
+      draw=cProc, line width=0.35pt, fill=white,
+      font=\sffamily\small, align=center, inner sep=4pt,
+      minimum width=4.5cm, minimum height=1.15cm,
+      below=0.35cm of secB, xshift=-5.1cm]
+  (c1) {Missing-value imputation\\[1pt]\& outlier screening};
+\node[rectangle, rounded corners=3pt,
+      draw=cProc, line width=0.35pt, fill=white,
+      font=\sffamily\small, align=center, inner sep=4pt,
+      minimum width=4.8cm, minimum height=1.15cm,
+      below=0.35cm of secB, xshift=0.15cm]
+  (c2) {DateTime parsing,\\[1pt]chronological sorting};
+\node[rectangle, rounded corners=3pt,
+      draw=cProc, line width=0.35pt, fill=white,
+      font=\sffamily\small, align=center, inner sep=4pt,
+      minimum width=5.3cm, minimum height=1.15cm,
+      below=0.35cm of secB, xshift=5.5cm]
+  (c3) {Min-Max scaling\\[1pt]{\footnotesize (LSTM branch only)}};
+
+% ════════════════════════════════════════════════════════
+%  4. TRAIN-TEST SPLIT
+% ════════════════════════════════════════════════════════
+\node[rectangle, draw=cProc!70, line width=0.35pt, fill=cProcLt!40,
+      font=\sffamily\small\bfseries, text=dkgr,
+      minimum width=8.2cm, minimum height=0.8cm,
+      align=center, inner sep=4pt,
+      below=0.55cm of c1.south east, anchor=north, xshift=-1.6cm]
+  (trn) {Training portion (80\%)};
+\node[rectangle, draw=cProc!70, line width=0.35pt, fill=cProcLt!40,
+      font=\sffamily\small\bfseries, text=dkgr,
+      minimum width=4.8cm, minimum height=0.8cm,
+      align=center, inner sep=4pt,
+      below=0.55cm of c3.south west, anchor=north, xshift=1.5cm]
+  (tst) {Test portion (20\%)};
+
+% ════════════════════════════════════════════════════════
+%  5. FEATURE ENGINEERING
+% ════════════════════════════════════════════════════════
+\node[font=\sffamily\small\bfseries, text=cProc,
+      below=0.5cm of trn.south -| secB]
+  (secC) {3.\; Feature Engineering};
+
+\node[rectangle, rounded corners=3pt,
+      draw=cProc, line width=0.35pt, fill=white,
+      font=\sffamily\small, align=center, inner sep=4pt,
+      minimum width=3.6cm, minimum height=1.4cm,
+      below=0.3cm of secC, xshift=-5.5cm]
+  (f1) {\textbf{Lag features}\\[2pt]{\footnotesize $y_{t-1}, \ldots, y_{t-24}$}};
+\node[rectangle, rounded corners=3pt,
+      draw=cProc, line width=0.35pt, fill=white,
+      font=\sffamily\small, align=center, inner sep=4pt,
+      minimum width=4.2cm, minimum height=1.4cm,
+      below=0.3cm of secC, xshift=-1.3cm]
+  (f2) {\textbf{Rolling statistics}\\[2pt]{\footnotesize mean, std (24\,h)}};
+\node[rectangle, rounded corners=3pt,
+      draw=cProc, line width=0.35pt, fill=white,
+      font=\sffamily\small, align=center, inner sep=4pt,
+      minimum width=4.6cm, minimum height=1.4cm,
+      below=0.3cm of secC, xshift=3.7cm]
+  (f3) {\textbf{Calendar encodings}\\[2pt]{\footnotesize hour-of-day, day-of-week}};
+
+% ════════════════════════════════════════════════════════
+%  6. MODEL TRAINING & TUNING  (green)
+% ════════════════════════════════════════════════════════
+\node[font=\sffamily\normalsize\bfseries, text=cModel,
+      below=0.6cm of f2.south]
+  (secD) {4.\; Model Training \& Hyperparameter Tuning};
+
+% --- Statistical group ---
+\node[rectangle, draw=cModel, line width=0.6pt, fill=cModelLt,
+      font=\sffamily\small, align=center, inner sep=5pt,
+      minimum width=2.6cm, minimum height=1.35cm,
+      below=0.7cm of secD, xshift=-6.2cm]
+  (ar) {\textbf{ARIMA}\\[2pt]{\footnotesize $(p,\,d,\,q)$}};
+\node[rectangle, draw=cModel, line width=0.6pt, fill=cModelLt,
+      font=\sffamily\small, align=center, inner sep=5pt,
+      minimum width=3.1cm, minimum height=1.35cm,
+      below=0.7cm of secD, xshift=-3.1cm]
+  (hw) {\textbf{Holt-Winters}\\[2pt]{\footnotesize Triple Exp.}};
+\node[rectangle, draw=cModel, line width=0.6pt, fill=cModelLt,
+      font=\sffamily\small, align=center, inner sep=5pt,
+      minimum width=2.7cm, minimum height=1.35cm,
+      below=0.7cm of secD, xshift=-0.1cm]
+  (pr) {\textbf{Prophet}\\[2pt]{\footnotesize $g+s+\epsilon$}};
+
+% --- ML group ---
+\node[rectangle, draw=cModel, line width=0.6pt, fill=cModelLt,
+      font=\sffamily\small, align=center, inner sep=5pt,
+      minimum width=3cm, minimum height=1.35cm,
+      below=0.7cm of secD, xshift=3.4cm]
+  (xg) {\textbf{XGBoost}\\[2pt]{\footnotesize Boosted trees}};
+
+% --- DL group ---
+\node[rectangle, draw=cModel, line width=0.6pt, fill=cModelLt,
+      font=\sffamily\small, align=center, inner sep=5pt,
+      minimum width=2.5cm, minimum height=1.35cm,
+      below=0.7cm of secD, xshift=6.5cm]
+  (ls) {\textbf{LSTM}\\[2pt]{\footnotesize Gated RNN}};
+
+% Dashed grouping
+\node[rectangle, rounded corners=4pt, draw=cModel!50, dashed,
+      line width=0.35pt, inner sep=7pt, fit=(ar)(hw)(pr),
+      label={[font=\sffamily\scriptsize\itshape, text=cModel!70]above:{Statistical models}}] {};
+\node[rectangle, rounded corners=4pt, draw=cModel!50, dashed,
+      line width=0.35pt, inner sep=7pt, fit=(xg),
+      label={[font=\sffamily\scriptsize\itshape, text=cModel!70]above:{Machine Learning}}] {};
+\node[rectangle, rounded corners=4pt, draw=cModel!50, dashed,
+      line width=0.35pt, inner sep=7pt, fit=(ls),
+      label={[font=\sffamily\scriptsize\itshape, text=cModel!70]above:{Deep Learning}}] {};
+
+% ════════════════════════════════════════════════════════
+%  7. FORECAST GENERATION
+% ════════════════════════════════════════════════════════
+\node[rectangle, rounded corners=3pt,
+      draw=dkgr, line width=0.4pt, fill=white,
+      font=\sffamily\small\bfseries, text=dkgr,
+      minimum width=16cm, minimum height=0.75cm,
+      align=center, inner sep=4pt,
+      below=0.8cm of pr.south]
+  (pred) {Hourly demand forecasts (test period)};
+
+% ════════════════════════════════════════════════════════
+%  8. PERFORMANCE EVALUATION  (purple diamonds)
+% ════════════════════════════════════════════════════════
+\node[font=\sffamily\small\bfseries, text=cEval,
+      below=0.45cm of pred]
+  (secE) {5.\; Performance Evaluation};
+
+\node[diamond, aspect=2.8,
+      draw=cEval, line width=0.45pt, fill=cEvalLt,
+      font=\sffamily\small\bfseries, text=cEval,
+      inner sep=3pt, below=0.35cm of secE, xshift=-4.5cm]
+  (ev1) {MAE};
+\node[diamond, aspect=2.8,
+      draw=cEval, line width=0.45pt, fill=cEvalLt,
+      font=\sffamily\small\bfseries, text=cEval,
+      inner sep=3pt, below=0.35cm of secE]
+  (ev2) {RMSE};
+\node[diamond, aspect=2.8,
+      draw=cEval, line width=0.45pt, fill=cEvalLt,
+      font=\sffamily\small\bfseries, text=cEval,
+      inner sep=3pt, below=0.35cm of secE, xshift=4.5cm]
+  (ev3) {MAPE};
+
+% ════════════════════════════════════════════════════════
+%  9. MODEL COMPARISON & SELECTION
+% ════════════════════════════════════════════════════════
+\node[rectangle, rounded corners=3pt,
+      draw=dkgr, line width=0.5pt, fill=dkgr,
+      text=white, font=\sffamily\normalsize\bfseries,
+      minimum width=12cm, minimum height=0.8cm,
+      align=center, inner sep=5pt,
+      below=0.55cm of ev2.south]
+  (res) {Cross-Dataset Model Comparison};
+
+\node[rectangle, rounded corners=10pt,
+      draw=cModel, line width=0.5pt, fill=cModelLt,
+      font=\sffamily\normalsize\bfseries, text=cModel,
+      minimum width=8.5cm, minimum height=0.8cm,
+      align=center, inner sep=5pt,
+      below=0.4cm of res]
+  (best) {Best Performing Model};
+
+% ═══════════════ Arrows ═══════════════
+
+% data sources -> integration
+\draw[arr] (ds1.south) -- (ds1.south |- integ.north);
+\draw[arr] (ds2.south) -- (ds2.south |- integ.north);
+\draw[arr] (ds3.south) -- (ds3.south |- integ.north);
+\draw[arr] (ds4.south) -- (ds4.south |- integ.north);
+
+% integration -> preprocessing steps
+\draw[arr] (integ.south) -- ++(0,-0.15) -| (c1.north);
+\draw[arr] (integ.south) -- (integ.south |- c2.north);
+\draw[arr] (integ.south) -- ++(0,-0.15) -| (c3.north);
+
+% preprocessing -> split
+\draw[arr] (c1.south) -- (c1.south |- trn.north);
+\draw[arr] (c2.south) -- ++(0,-0.15) -| (trn.north);
+\draw[arr] (c3.south) -- (c3.south |- tst.north);
+
+% split -> feature engineering
+\draw[arr] (trn.south) -- (trn.south |- f1.north);
+\draw[darr] (tst.south) -- ++(0,-0.15) -| (f3.north east);
+
+% features -> model header line
+\draw[arr] (f1.south) -- ++(0,-0.15) -| (secD.north);
+\draw[arr] (f2.south) -- (f2.south |- secD.north);
+\draw[arr] (f3.south) -- ++(0,-0.15) -| (secD.north);
+
+% header -> individual models (parallel independent arrows)
+\draw[arr] (secD.south) -- ++(0,-0.12) -| (ar.north);
+\draw[arr] (secD.south) -- ++(0,-0.12) -| (hw.north);
+\draw[arr] (secD.south) -- ++(0,-0.12) -| (pr.north);
+\draw[arr] (secD.south) -- ++(0,-0.12) -| (xg.north);
+\draw[arr] (secD.south) -- ++(0,-0.12) -| (ls.north);
+
+% models -> predictions (each independently)
+\draw[arr] (ar.south) -- (ar.south |- pred.north);
+\draw[arr] (hw.south) -- (hw.south |- pred.north);
+\draw[arr] (pr.south) -- (pr.south |- pred.north);
+\draw[arr] (xg.south) -- (xg.south |- pred.north);
+\draw[arr] (ls.south) -- (ls.south |- pred.north);
+
+% predictions -> evaluation
+\draw[arr] (pred.south) -- ++(0,-0.12) -| (ev1.north);
+\draw[arr] (pred.south) -- (pred.south |- ev2.north);
+\draw[arr] (pred.south) -- ++(0,-0.12) -| (ev3.north);
+
+% evaluation -> comparison
+\draw[arr] (ev1.south) -- (ev1.south |- res.north);
+\draw[arr] (ev2.south) -- (ev2.south |- res.north);
+\draw[arr] (ev3.south) -- (ev3.south |- res.north);
+
+\draw[arr] (res) -- (best);
+
+\end{tikzpicture}
+
+\end{document}

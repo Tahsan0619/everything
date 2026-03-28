@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/mainLayout" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_gravity="fill_vertical" android:orientation="vertical" android:id="@id/mainView" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <RelativeLayout android:id="@id/topView" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/button_height_with_margin" android:layout_alignParentTop="true" android:layout_centerHorizontal="false">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <LinearLayout android:orientation="horizontal" android:background="@layout/shape_header_background" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="10.0">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                    <pl.mkrstudio.truefootballnm.views.CustomFontTextView android:textSize="@dimen/header_text_size" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:layout_gravity="center" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/saveGame" android:layout_weight="8.0" />
+                    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                        <ImageView android:layout_gravity="left" android:id="@id/exit_icon" android:layout_width="@dimen/assistant_icon_size" android:layout_height="@dimen/assistant_icon_size" android:src="@drawable/exit_red" />
+                    </LinearLayout>
+                </LinearLayout>
+                <ListView android:orientation="horizontal" android:id="@id/savedGames" android:background="@layout/shape_background" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="2.0dip" android:listSelector="@layout/whole_list_bg" android:scrollingCache="false" android:cacheColorHint="#00000000" />
+            </LinearLayout>
+        </RelativeLayout>
+        <RelativeLayout android:gravity="center" android:id="@id/bottomView" android:layout_width="fill_parent" android:layout_height="@dimen/button_height_with_margin" android:layout_alignParentBottom="true">
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="2.0">
+                <pl.mkrstudio.truefootballnm.views.CustomFontButton android:textStyle="bold" android:id="@id/delete" android:background="@layout/shape_button" android:layout_width="0.0dip" android:layout_height="@dimen/button_height" android:text="@string/delete" android:layout_weight="1.0" style="@style/button2" />
+                <pl.mkrstudio.truefootballnm.views.CustomFontButton android:textStyle="bold" android:id="@id/save" android:background="@layout/shape_button" android:layout_width="0.0dip" android:layout_height="@dimen/button_height" android:text="@string/save" android:layout_weight="1.0" style="@style/button2" />
+            </LinearLayout>
+        </RelativeLayout>
+    </RelativeLayout>
+</LinearLayout>

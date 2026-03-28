@@ -1,0 +1,347 @@
+% ╔══════════════════════════════════════════════════════════════════════╗
+% ║  METHODOLOGY FLOWCHART — Time-Series Electricity Load Forecasting   ║
+% ║  Comparing Statistical, Machine Learning & Deep Learning Approaches ║
+% ║                                                                      ║
+% ║  USAGE:                                                              ║
+% ║    Standalone : pdflatex methodology_diagram.tex                     ║
+% ║    In paper   : copy tikzpicture into your figure* environment       ║
+% ╚══════════════════════════════════════════════════════════════════════╝
+\documentclass[border=8pt]{standalone}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames,svgnames,x11names]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta,
+  calc,
+  decorations.pathreplacing,
+  fit,
+  positioning,
+  shadows.blur,
+  shapes.geometric,
+  backgrounds
+}
+
+% ─── COLOUR PALETTE ─────────────────────────────────────────────────
+\definecolor{headerNavy}{HTML}{0D1B2A}
+\definecolor{accentBlue}{HTML}{1B4F72}
+\definecolor{skyBlue}{HTML}{2E86DE}
+\definecolor{skyBlueLt}{HTML}{D6EAF8}
+\definecolor{steelGray}{HTML}{566573}
+\definecolor{steelGrayLt}{HTML}{EAECEE}
+\definecolor{splitTeal}{HTML}{117A65}
+\definecolor{splitTealLt}{HTML}{D1F2EB}
+\definecolor{feAmber}{HTML}{B9770E}
+\definecolor{feAmberLt}{HTML}{FDEBD0}
+\definecolor{statOrange}{HTML}{CA6F1E}
+\definecolor{statOrangeBg}{HTML}{FAE5D3}
+\definecolor{statOrangeLt}{HTML}{FDF2E9}
+\definecolor{mlForest}{HTML}{1E8449}
+\definecolor{mlForestBg}{HTML}{D5F5E3}
+\definecolor{mlForestLt}{HTML}{EAFAF1}
+\definecolor{dlViolet}{HTML}{7D3C98}
+\definecolor{dlVioletBg}{HTML}{E8DAEF}
+\definecolor{dlVioletLt}{HTML}{F4ECF7}
+\definecolor{evalCrimson}{HTML}{922B21}
+\definecolor{evalCrimsonLt}{HTML}{FADBD8}
+\definecolor{resultNavy}{HTML}{1A5276}
+\definecolor{resultNavyLt}{HTML}{D4E6F1}
+\definecolor{arrowGray}{HTML}{7F8C8D}
+
+\begin{document}
+\begin{tikzpicture}[
+  % ── globals ────────────────────────────────────────────
+  >={Stealth[length=5pt, width=4pt]},
+  node distance=0.55cm and 0.35cm,
+  every node/.style={font=\sffamily\footnotesize},
+  %
+  % ── reusable styles ───────────────────────────────────
+  wideBox/.style={
+    rectangle, rounded corners=4pt,
+    minimum width=15.0cm, minimum height=0.95cm,
+    font=\sffamily\small\bfseries, align=center, text=white,
+    blur shadow={shadow blur steps=5,shadow xshift=0.5pt,shadow yshift=-0.7pt}
+  },
+  cardBox/.style={
+    rectangle, rounded corners=3pt,
+    minimum width=3.30cm, minimum height=0.80cm,
+    font=\sffamily\scriptsize, align=center,
+    blur shadow={shadow blur steps=4,shadow xshift=0.3pt,shadow yshift=-0.4pt}
+  },
+  modelCard/.style={
+    rectangle, rounded corners=4pt,
+    minimum width=2.55cm, minimum height=2.05cm,
+    font=\sffamily\scriptsize, align=center,
+    blur shadow={shadow blur steps=4,shadow xshift=0.4pt,shadow yshift=-0.5pt}
+  },
+  tagBox/.style={
+    rectangle, rounded corners=2pt,
+    minimum width=2.55cm, minimum height=0.42cm,
+    font=\sffamily\scriptsize\bfseries, align=center, text=white
+  },
+  metricCard/.style={
+    rectangle, rounded corners=3pt,
+    minimum width=3.80cm, minimum height=1.1cm,
+    font=\sffamily\scriptsize, align=center,
+    blur shadow={shadow blur steps=3,shadow xshift=0.3pt,shadow yshift=-0.4pt}
+  },
+  arr/.style={->,line width=0.9pt,color=arrowGray},
+  arrBold/.style={->,line width=1.3pt,color=headerNavy},
+  braceS/.style={
+    decorate, decoration={brace,amplitude=5pt,raise=3pt},
+    line width=0.6pt, color=arrowGray
+  },
+  dashedArr/.style={->,line width=0.7pt,densely dashed,color=arrowGray}
+]
+
+% ====================================================================
+% ROW 1 — DATA COLLECTION
+% ====================================================================
+\node[wideBox, fill=steelGray] (dataHdr)
+  {DATA COLLECTION --- Four Hourly Electricity Demand Datasets};
+
+% dataset cards
+\node[cardBox, fill=steelGrayLt, text=steelGray,
+      below=0.40cm of dataHdr.south west, anchor=north west, xshift=0.30cm]
+  (ds1) {\textbf{Dataset 1}\\[1pt]Electricity\\Demand Data};
+\node[cardBox, fill=steelGrayLt, text=steelGray, right=0.50cm of ds1]
+  (ds2) {\textbf{Dataset 2}\\[1pt]Consumption \&\\Energy Sources};
+\node[cardBox, fill=steelGrayLt, text=steelGray, right=0.50cm of ds2]
+  (ds3) {\textbf{Dataset 3}\\[1pt]Load with\\Weather Features};
+\node[cardBox, fill=steelGrayLt, text=steelGray, right=0.50cm of ds3]
+  (ds4) {\textbf{Dataset 4}\\[1pt]Historical\\Demand Records};
+
+% ====================================================================
+% ROW 2 — DATA PREPROCESSING
+% ====================================================================
+\node[wideBox, fill=skyBlue,
+      below=0.65cm of ds2.south east, anchor=north, xshift=0.25cm]
+  (prepHdr) {DATA PREPROCESSING};
+
+% preprocessing cards
+\node[cardBox, fill=skyBlueLt, text=accentBlue,
+      below=0.35cm of prepHdr.south west, anchor=north west, xshift=1.60cm]
+  (pc1) {\textbf{Cleaning}\\Missing-Value Handling};
+\node[cardBox, fill=skyBlueLt, text=accentBlue, right=0.65cm of pc1]
+  (pc2) {\textbf{DateTime Indexing}\\Chronological Ordering};
+\node[cardBox, fill=skyBlueLt, text=accentBlue, right=0.65cm of pc2]
+  (pc3) {\textbf{Min-Max Scaling}\\Normalization (LSTM)};
+
+% ====================================================================
+% ROW 3 — TRAIN / TEST SPLIT
+% ====================================================================
+\node[wideBox, fill=splitTeal,
+      below=0.65cm of pc2.south, anchor=north]
+  (splitHdr)
+  {CHRONOLOGICAL TRAIN--TEST SPLIT\quad
+   {\normalfont\normalsize(80\,\% Training\;\textbar\;20\,\% Testing)}};
+
+% ====================================================================
+% ROW 4 — FEATURE ENGINEERING
+% ====================================================================
+\node[wideBox, fill=feAmber,
+      below=0.55cm of splitHdr]
+  (feHdr)
+  {FEATURE ENGINEERING --- Lag-Based Supervised Transformation\;(24-hour window)};
+
+% ====================================================================
+% ROW 5 — MODEL TRAINING & FORECASTING  (three families)
+% ====================================================================
+\node[wideBox, fill=headerNavy, minimum height=1.05cm,
+      below=0.65cm of feHdr]
+  (modelHdr)
+  {\large MODEL TRAINING \;\&\; FORECASTING};
+
+% ── family category tags ─────────────────────────────────
+\node[tagBox, fill=statOrange,
+      below=0.50cm of modelHdr.south west, anchor=north west, xshift=0.72cm]
+  (tagStat) {STATISTICAL};
+\node[tagBox, fill=mlForest,
+      below=0.50cm of modelHdr.south, anchor=north]
+  (tagML) {MACHINE LEARNING};
+\node[tagBox, fill=dlViolet,
+      below=0.50cm of modelHdr.south east, anchor=north east, xshift=-0.72cm]
+  (tagDL) {DEEP LEARNING};
+
+% ── model cards ──────────────────────────────────────────
+
+% -- Statistical -------------------------------------------------
+\node[modelCard, fill=statOrangeLt, draw=statOrange!40, line width=0.4pt,
+      text=statOrange,
+      below=0.32cm of tagStat.south west, anchor=north west, xshift=-0.65cm]
+  (arima)
+  {\textbf{\normalsize ARIMA}\\[3pt]
+   $ARIMA(p,\,d,\,q)$\\[1pt]
+   Autoregressive\\
+   + Differencing\\
+   + Moving Average};
+
+\node[modelCard, fill=statOrangeLt, draw=statOrange!40, line width=0.4pt,
+      text=statOrange, right=0.35cm of arima]
+  (hw)
+  {\textbf{\normalsize Holt-Winters}\\[3pt]
+   Triple Exponential\\
+   Smoothing\\[1pt]
+   Level + Trend\\
+   + Seasonal};
+
+% -- Machine Learning --------------------------------------------
+\node[modelCard, fill=mlForestLt, draw=mlForest!40, line width=0.4pt,
+      text=mlForest, right=0.55cm of hw]
+  (prophet)
+  {\textbf{\normalsize Prophet}\\[3pt]
+   $y(t)\!=\!g(t)\!+\!s(t)\!+\!\epsilon_t$\\[1pt]
+   Trend + Seasonal\\
+   Additive Model};
+
+\node[modelCard, fill=mlForestLt, draw=mlForest!40, line width=0.4pt,
+      text=mlForest, right=0.35cm of prophet]
+  (xgb)
+  {\textbf{\normalsize XGBoost}\\[3pt]
+   Gradient Boosted\\
+   Decision Trees\\[1pt]
+   Lag Features\\
+   (24-h inputs)};
+
+% -- Deep Learning -----------------------------------------------
+\node[modelCard, fill=dlVioletLt, draw=dlViolet!40, line width=0.4pt,
+      text=dlViolet, right=0.55cm of xgb]
+  (lstm)
+  {\textbf{\normalsize LSTM}\\[3pt]
+   Recurrent Neural\\
+   Network\\[1pt]
+   Input / Forget /\\
+   Output Gates};
+
+% ── decorative braces beneath model families ─────────────────
+\draw[braceS, color=statOrange!70]
+  ([yshift=-3pt]arima.south west) -- ([yshift=-3pt]hw.south east)
+  node[midway, below=9pt, font=\sffamily\tiny\itshape, text=statOrange]
+  {Linear \& Seasonal Patterns};
+
+\draw[braceS, color=mlForest!70]
+  ([yshift=-3pt]prophet.south west) -- ([yshift=-3pt]xgb.south east)
+  node[midway, below=9pt, font=\sffamily\tiny\itshape, text=mlForest]
+  {Non-linear \& Complex Interactions};
+
+\draw[braceS, color=dlViolet!70]
+  ([yshift=-3pt]lstm.south west) -- ([yshift=-3pt]lstm.south east)
+  node[midway, below=9pt, font=\sffamily\tiny\itshape, text=dlViolet]
+  {Long-term Temporal Memory};
+
+% ====================================================================
+% ROW 6 — PREDICTION OUTPUT
+% ====================================================================
+\coordinate (belowModels) at ($(arima.south)!0.5!(lstm.south)+(0,-1.15)$);
+\node[wideBox, fill=headerNavy!80, anchor=north] at (belowModels)
+  (predHdr)
+  {FORECASTED ELECTRICITY DEMAND\quad{\normalfont(Testing Period Predictions)}};
+
+% ====================================================================
+% ROW 7 — EVALUATION METRICS
+% ====================================================================
+\node[wideBox, fill=evalCrimson, below=0.55cm of predHdr]
+  (evalHdr)
+  {PERFORMANCE EVALUATION};
+
+\node[metricCard, fill=evalCrimsonLt, text=evalCrimson,
+      below=0.35cm of evalHdr.south west, anchor=north west, xshift=1.05cm]
+  (mae)
+  {\textbf{MAE}\\[2pt]
+   $\displaystyle\frac{1}{n}\sum_{i=1}^{n}\bigl|y_i - \hat{y}_i\bigr|$};
+
+\node[metricCard, fill=evalCrimsonLt, text=evalCrimson, right=0.55cm of mae]
+  (rmse)
+  {\textbf{RMSE}\\[2pt]
+   $\displaystyle\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^{2}}$};
+
+\node[metricCard, fill=evalCrimsonLt, text=evalCrimson, right=0.55cm of rmse]
+  (mape)
+  {\textbf{MAPE}\\[2pt]
+   $\displaystyle\frac{100}{n}\sum_{i=1}^{n}\left|\frac{y_i - \hat{y}_i}{y_i}\right|$};
+
+% ====================================================================
+% ROW 8 — COMPARATIVE ANALYSIS & RESULTS
+% ====================================================================
+\node[wideBox, fill=resultNavy, below=0.55cm of rmse.south, anchor=north]
+  (resultHdr)
+  {COMPARATIVE ANALYSIS \;\&\; RESULTS};
+
+% ====================================================================
+%  ARROWS — top-to-bottom flow
+% ====================================================================
+
+% Data header -> dataset cards
+\foreach \ds in {ds1,ds2,ds3,ds4}{
+  \draw[arr] (dataHdr.south -| \ds) -- (\ds.north);
+}
+
+% Dataset cards -> preprocessing header
+\foreach \ds in {ds1,ds2,ds3,ds4}{
+  \draw[arr] (\ds.south) -- (\ds.south |- prepHdr.north);
+}
+
+% Preprocessing header -> sub-cards
+\foreach \pc in {pc1,pc2,pc3}{
+  \draw[arr] (prepHdr.south -| \pc) -- (\pc.north);
+}
+
+% Preprocessing sub-cards -> split
+\foreach \pc in {pc1,pc2,pc3}{
+  \draw[arr] (\pc.south) -- (\pc.south |- splitHdr.north);
+}
+
+% Split -> feature engineering
+\draw[arrBold] (splitHdr.south) -- (feHdr.north);
+
+% Feature engineering -> model header
+\draw[arrBold] (feHdr.south) -- (modelHdr.north);
+
+% Model header -> category tags
+\draw[arr] (modelHdr.south -| tagStat) -- (tagStat.north);
+\draw[arr] (modelHdr.south -| tagML)   -- (tagML.north);
+\draw[arr] (modelHdr.south -| tagDL)   -- (tagDL.north);
+
+% Category tags -> model cards
+\draw[arr] ([xshift=-10pt]tagStat.south) -- (arima.north);
+\draw[arr] ([xshift=10pt]tagStat.south)  -- (hw.north);
+\draw[arr] ([xshift=-10pt]tagML.south)   -- (prophet.north);
+\draw[arr] ([xshift=10pt]tagML.south)    -- (xgb.north);
+\draw[arr] (tagDL.south)                 -- (lstm.north);
+
+% Model cards -> prediction
+\foreach \m in {arima,hw,prophet,xgb,lstm}{
+  \draw[arr] (\m.south) ++(0,-0.40) -- (\m.south |- predHdr.north);
+}
+
+% Prediction -> evaluation
+\draw[arrBold] (predHdr.south) -- (evalHdr.north);
+
+% Evaluation header -> metric cards
+\foreach \met in {mae,rmse,mape}{
+  \draw[arr] (evalHdr.south -| \met) -- (\met.north);
+}
+
+% Metric cards -> results
+\foreach \met in {mae,rmse,mape}{
+  \draw[arr] (\met.south) -- (\met.south |- resultHdr.north);
+}
+
+% ====================================================================
+%  BACKGROUND SHADING behind model families
+% ====================================================================
+\begin{scope}[on background layer]
+  \node[fit=(tagStat)(arima)(hw),
+        fill=statOrange!5, draw=statOrange!15,
+        rounded corners=7pt, inner sep=6pt] {};
+  \node[fit=(tagML)(prophet)(xgb),
+        fill=mlForest!5, draw=mlForest!15,
+        rounded corners=7pt, inner sep=6pt] {};
+  \node[fit=(tagDL)(lstm),
+        fill=dlViolet!5, draw=dlViolet!15,
+        rounded corners=7pt, inner sep=6pt] {};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

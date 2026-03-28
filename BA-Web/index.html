@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BabunToo Academy, a five-person dev studio from Bangladesh building web platforms, cross-platform apps, custom game engines, and software systems.">
+    <title>BabunToo Academy | We Engineer Digital Futures</title>
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'slide-up': 'slide-up 0.5s ease-out forwards',
+                        'slide-right': 'slide-right 0.5s ease-out forwards',
+                        'blink': 'blink 1s step-end infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-white text-[#475569] font-sans overflow-x-hidden">
+
+    <!-- SKIP LINK (Accessibility — WCAG skip-links) -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="relative" role="status" aria-label="Loading page">
+            <div class="loader-ring relative"></div>
+            <p class="mt-6 font-mono text-sm tracking-widest text-center opacity-80" style="color: var(--color-primary);">LOADING<span class="animate-blink">_</span></p>
+        </div>
+    </div>
+
+    <!-- SCROLL PROGRESS -->
+    <div class="scroll-progress" id="scrollProgress" style="width: 0%"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         PROJECT DETAIL MODAL
+         ═══════════════════════════════════════════════════════════════ -->
+    <div id="projectModal" class="project-modal-overlay fixed inset-0 z-[200] hidden">
+        <div class="fixed inset-0" id="modalBackdrop" style="background: rgba(15,23,42,0.6); backdrop-filter: blur(8px);"></div>
+        <div class="relative z-10 flex items-start justify-center min-h-full p-4 sm:p-6 md:p-10">
+            <div class="project-modal-content rounded-2xl sm:rounded-3xl w-full max-w-3xl my-8 sm:my-12 relative overflow-hidden" style="background: #ffffff; border: 1px solid #e5e7eb;">
+                <div class="absolute top-0 left-0 w-full h-1" id="modalAccent"></div>
+                <button id="modalClose" class="modal-close-btn absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full flex items-center justify-center transition-all z-20" aria-label="Close project details">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="p-6 sm:p-8 md:p-10" id="modalBody">
+                    <!-- Dynamically populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         CV VIEWER MODAL
+         ═══════════════════════════════════════════════════════════════ -->
+    <div id="cvModal" class="cv-modal-overlay fixed inset-0 z-[200] hidden" role="dialog" aria-label="CV Viewer">
+        <div class="fixed inset-0" id="cvBackdrop" style="background: rgba(15,23,42,0.7); backdrop-filter: blur(8px);"></div>
+        <div class="relative z-10 flex flex-col h-full p-2 sm:p-4 md:p-6">
+            <!-- Top bar -->
+            <div class="flex items-center justify-between mb-2 sm:mb-3 flex-shrink-0">
+                <h3 id="cvModalTitle" class="font-display font-bold text-sm sm:text-lg text-white truncate mr-4"></h3>
+                <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+                    <button id="cvZoomOut" class="cv-toolbar-btn" aria-label="Zoom out" title="Zoom out">
+                        <i class="fa-solid fa-minus text-xs"></i>
+                    </button>
+                    <span id="cvZoomLevel" class="text-white text-xs sm:text-sm font-mono min-w-[3rem] text-center">100%</span>
+                    <button id="cvZoomIn" class="cv-toolbar-btn" aria-label="Zoom in" title="Zoom in">
+                        <i class="fa-solid fa-plus text-xs"></i>
+                    </button>
+                    <button id="cvZoomReset" class="cv-toolbar-btn" aria-label="Reset zoom" title="Reset zoom">
+                        <i class="fa-solid fa-arrows-rotate text-xs"></i>
+                    </button>
+                    <div class="w-px h-6 bg-white/20 mx-1 hidden sm:block"></div>
+                    <button id="cvClose" class="cv-toolbar-btn cv-close-btn" aria-label="Close CV viewer">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- PDF container -->
+            <div id="cvContainer" class="flex-1 rounded-xl sm:rounded-2xl overflow-auto bg-[#525659] relative" oncontextmenu="return false;">
+                <iframe id="cvFrame" class="cv-frame" title="CV document viewer"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         NAVIGATION
+         ═══════════════════════════════════════════════════════════════ -->
+    <nav id="navbar" class="fixed top-0 w-full z-[100] transition-all duration-500" style="background: rgba(255,255,255,0.8); backdrop-filter: blur(12px); border-bottom: 1px solid #e5e7eb;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <a href="#home" class="flex items-center gap-2 sm:gap-3 group">
+                    <img src="assets/icon.png" alt="BabunToo Academy" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-contain transition-all duration-300">
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-[#0f172a]">BabunToo <span style="color: #1d4ed8">Academy</span></span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="#home" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-[#374151] hover:text-[#1d4ed8] hover:bg-[#eff6ff] transition-all duration-300">Home</a>
+                    <a href="#services" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-[#374151] hover:text-[#1d4ed8] hover:bg-[#eff6ff] transition-all duration-300">Services</a>
+                    <a href="#work" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-[#374151] hover:text-[#1d4ed8] hover:bg-[#eff6ff] transition-all duration-300">Work</a>
+                    <a href="#team" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-[#374151] hover:text-[#1d4ed8] hover:bg-[#eff6ff] transition-all duration-300">Team</a>
+                    <a href="#contact" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-[#374151] hover:text-[#1d4ed8] hover:bg-[#eff6ff] transition-all duration-300">Contact</a>
+                </div>
+
+                <div class="hidden md:block">
+                    <a href="#contact" class="magnetic-btn inline-flex items-center gap-2 px-6 py-2.5 rounded-full border-[1.5px] border-[#1d4ed8] text-sm font-medium text-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white transition-all duration-300">
+                        <span>Let's Talk</span>
+                        <span><i class="fa-solid fa-arrow-right -rotate-45"></i></span>
+                    </a>
+                </div>
+
+                <button id="menuToggle" class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 group" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="w-6 h-[2px] bg-[#0f172a] transition-all duration-300 group-[.open]:translate-y-[4px] group-[.open]:rotate-45"></span>
+                    <span class="w-6 h-[2px] bg-[#0f172a] transition-all duration-300 group-[.open]:opacity-0"></span>
+                    <span class="w-6 h-[2px] bg-[#0f172a] transition-all duration-300 group-[.open]:-translate-y-[4px] group-[.open]:-rotate-45"></span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="md:hidden h-0 overflow-hidden transition-all duration-500" style="background: rgba(255,255,255,0.98); backdrop-filter: blur(20px);">
+            <div class="px-6 py-8 flex flex-col gap-4">
+                <a href="#home" class="mobile-link text-2xl font-display font-semibold text-[#0f172a] hover:text-[#1d4ed8] transition-colors">Home</a>
+                <a href="#services" class="mobile-link text-2xl font-display font-semibold text-[#0f172a] hover:text-[#1d4ed8] transition-colors">Services</a>
+                <a href="#work" class="mobile-link text-2xl font-display font-semibold text-[#0f172a] hover:text-[#1d4ed8] transition-colors">Work</a>
+                <a href="#team" class="mobile-link text-2xl font-display font-semibold text-[#0f172a] hover:text-[#1d4ed8] transition-colors">Team</a>
+                <a href="#contact" class="mobile-link text-2xl font-display font-semibold text-[#0f172a] hover:text-[#1d4ed8] transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         HERO SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="home" class="relative min-h-dvh flex items-center justify-center overflow-hidden pt-20 bg-white">
+
+        <main id="main" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 sm:mb-8 reveal" style="background: #f0fdf4; border: 1px solid #bbf7d0;">
+                <span class="w-2 h-2 rounded-full bg-[#16a34a] animate-pulse"></span>
+                <span class="font-mono text-[10px] sm:text-xs text-[#374151] tracking-wider uppercase">Available for new projects</span>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-[0.9] tracking-tight mb-6 sm:mb-8 text-[#0f172a] reveal" style="transition-delay: 0.1s;">
+                We Engineer<br>
+                <span class="gradient-text">Digital</span> 
+                <span id="heroTyped" class="type-cursor"></span><br>
+                <span class="text-gray-400">That Matter</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-[#6b7280] leading-relaxed mb-8 sm:mb-12 reveal" style="transition-delay: 0.2s;">
+                We are a team of <span class="text-[#0f172a] font-medium">five full-stack developers</span> from Bangladesh. We build web platforms, cross-platform mobile apps, custom software systems, and games. If you have an idea, we can ship it.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-12 sm:mb-16 reveal" style="transition-delay: 0.3s;">
+                <a href="#work" class="group w-full sm:w-auto px-8 py-4 rounded-full btn-cta font-semibold text-sm tracking-wide">
+                    <span class="flex items-center justify-center gap-2">
+                        View Our Work
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+                    </span>
+                </a>
+                <a href="#contact" class="group w-full sm:w-auto px-8 py-4 rounded-full btn-outline font-semibold text-sm tracking-wide">
+                    <span class="flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-message" aria-hidden="true"></i>
+                        Start a Conversation
+                    </span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:flex md:flex-wrap items-center justify-center gap-6 md:gap-16 reveal" style="transition-delay: 0.4s;">
+                <div class="text-center">
+                    <p class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-[#0f172a] stat-number" data-count="17">0</p>
+                    <p class="text-xs sm:text-sm text-[#6b7280] mt-1">Projects Shipped</p>
+                </div>
+                <div class="w-px h-12 bg-[#e5e7eb] hidden md:block"></div>
+                <div class="text-center">
+                    <p class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-[#0f172a] stat-number" data-count="10">0</p>
+                    <p class="text-xs sm:text-sm text-[#6b7280] mt-1">AI Tools Built</p>
+                </div>
+                <div class="w-px h-12 bg-[#e5e7eb] hidden md:block"></div>
+                <div class="text-center">
+                    <p class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-[#0f172a] stat-number" data-count="5">0</p>
+                    <p class="text-xs sm:text-sm text-[#6b7280] mt-1">Team Members</p>
+                </div>
+                <div class="w-px h-12 bg-[#e5e7eb] hidden md:block"></div>
+                <div class="text-center">
+                    <p class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-[#0f172a] stat-number" data-count="4500" data-prefix="$">0</p>
+                    <p class="text-xs sm:text-sm text-[#6b7280] mt-1">USD Earned</p>
+                </div>
+            </div>
+        </div>
+
+        </main>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 hidden sm:flex" role="presentation">
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         TECH MARQUEE
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="py-8 sm:py-12 border-y border-gray-200 overflow-hidden relative z-10 bg-[#f9fafb]">
+        <div class="marquee-track">
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-flutter text-lg sm:text-xl text-blue-400"></i> Flutter</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-solid fa-code text-lg sm:text-xl text-blue-300"></i> Dart</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-python text-lg sm:text-xl text-yellow-400"></i> Python</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-js text-lg sm:text-xl text-yellow-300"></i> JavaScript</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-html5 text-lg sm:text-xl text-orange-500"></i> HTML / CSS</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-laravel text-lg sm:text-xl text-red-400"></i> Laravel</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-react text-lg sm:text-xl text-cyan-400"></i> React</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-solid fa-database text-lg sm:text-xl text-blue-500"></i> Supabase</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-solid fa-fire text-lg sm:text-xl text-yellow-500"></i> Firebase</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-solid fa-brain text-lg sm:text-xl text-violet-500"></i> Groq / OpenAI</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-solid fa-vector-square text-lg sm:text-xl text-emerald-500"></i> pgvector / RAG</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-java text-lg sm:text-xl text-red-300"></i> Java / C++</span>
+            <!-- Duplicate for seamless marquee -->
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-flutter text-lg sm:text-xl text-blue-400"></i> Flutter</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-solid fa-code text-lg sm:text-xl text-blue-300"></i> Dart</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-python text-lg sm:text-xl text-yellow-400"></i> Python</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-js text-lg sm:text-xl text-yellow-300"></i> JavaScript</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-html5 text-lg sm:text-xl text-orange-500"></i> HTML / CSS</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-laravel text-lg sm:text-xl text-red-400"></i> Laravel</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-react text-lg sm:text-xl text-cyan-400"></i> React</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-solid fa-database text-lg sm:text-xl text-blue-500"></i> Supabase</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-solid fa-fire text-lg sm:text-xl text-yellow-500"></i> Firebase</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-solid fa-brain text-lg sm:text-xl text-violet-500"></i> Groq / OpenAI</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-solid fa-vector-square text-lg sm:text-xl text-emerald-500"></i> pgvector / RAG</span>
+            <span class="flex items-center gap-3 sm:gap-4 text-[#374151] font-mono text-xs sm:text-sm whitespace-nowrap"><i class="fa-brands fa-java text-lg sm:text-xl text-red-300"></i> Java / C++</span>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         SERVICES SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="services" class="relative z-10 py-16 sm:py-24 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12 sm:mb-20">
+                <p class="font-mono text-sm text-[#1d4ed8] tracking-widest uppercase mb-4 reveal">WHAT WE DO</p>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight mb-6 text-[#0f172a] reveal" style="transition-delay: 0.1s;">
+                    Services that<br><span class="text-[#1d4ed8]">drive growth</span>
+                </h2>
+                <p class="text-[#6b7280] text-base sm:text-lg leading-relaxed reveal" style="transition-delay: 0.2s;">
+                    We handle everything from start to finish across four areas. Clean code, solid architecture, delivered on time.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 sm:gap-6">
+                <!-- Web Development -->
+                <div class="service-card relative glass rounded-2xl p-4 sm:p-8 md:p-10 group reveal" style="--accent-from: #1d4ed8; --accent-to: #0ea5e9; transition-delay: 0.1s;">
+                    <div class="flex items-start justify-between mb-4 sm:mb-8">
+                        <div class="icon-wrap w-10 h-10 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                            <i class="fa-solid fa-globe text-base sm:text-2xl text-[#1d4ed8]"></i>
+                        </div>
+                        <span class="font-mono text-xs text-[#9ca3af]">01</span>
+                    </div>
+                    <h3 class="font-display font-bold text-sm sm:text-xl md:text-2xl mb-2 sm:mb-4 text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">Web Development</h3>
+                    <p class="sm:hidden text-[#6b7280] text-[10px] leading-relaxed mb-3">Full-stack sites &amp; platforms with Supabase and edge functions.</p>
+                    <p class="hidden sm:block text-[#6b7280] text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
+                        Full-stack websites and web platforms, from 50-page LMS systems to real-time esports dashboards. Built with Supabase, serverless edge functions, and zero frameworks when needed.
+                    </p>
+                    <div class="hidden sm:flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">HTML/CSS/JS</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">React</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">Laravel</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">Supabase</span>
+                    </div>
+                </div>
+
+                <!-- App Development -->
+                <div class="service-card relative glass rounded-2xl p-4 sm:p-8 md:p-10 group reveal" style="--accent-from: #1d4ed8; --accent-to: #0ea5e9; transition-delay: 0.2s;">
+                    <div class="flex items-start justify-between mb-4 sm:mb-8">
+                        <div class="icon-wrap w-10 h-10 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                            <i class="fa-solid fa-mobile-screen-button text-base sm:text-2xl text-[#1d4ed8]"></i>
+                        </div>
+                        <span class="font-mono text-xs text-[#9ca3af]">02</span>
+                    </div>
+                    <h3 class="font-display font-bold text-sm sm:text-xl md:text-2xl mb-2 sm:mb-4 text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">App Development</h3>
+                    <p class="sm:hidden text-[#6b7280] text-[10px] leading-relaxed mb-3">Cross-platform Flutter apps for Android, iOS &amp; Web from a single codebase.</p>
+                    <p class="hidden sm:block text-[#6b7280] text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
+                        Cross-platform Flutter apps that ship to Android, iOS, and Web from a single codebase. Student marketplace apps, assessment tools, offline-first builds.
+                    </p>
+                    <div class="hidden sm:flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">Flutter</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">Dart</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">Firebase</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">Riverpod</span>
+                    </div>
+                </div>
+
+                <!-- Game Development -->
+                <div class="service-card relative glass rounded-2xl p-4 sm:p-8 md:p-10 group reveal" style="--accent-from: #1d4ed8; --accent-to: #0ea5e9; transition-delay: 0.3s;">
+                    <div class="flex items-start justify-between mb-4 sm:mb-8">
+                        <div class="icon-wrap w-10 h-10 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                            <i class="fa-solid fa-gamepad text-base sm:text-2xl text-[#1d4ed8]"></i>
+                        </div>
+                        <span class="font-mono text-xs text-[#9ca3af]">03</span>
+                    </div>
+                    <h3 class="font-display font-bold text-sm sm:text-xl md:text-2xl mb-2 sm:mb-4 text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">Game Development</h3>
+                    <p class="sm:hidden text-[#6b7280] text-[10px] leading-relaxed mb-3">Custom game engines, visual novels &amp; gamified awareness platforms.</p>
+                    <p class="hidden sm:block text-[#6b7280] text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
+                        We don't just make games, we build the engines behind them. Custom visual novel engines, narrative games, and gamified awareness platforms with real storylines.
+                    </p>
+                    <div class="hidden sm:flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">Flutter Engine</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">NovaScript</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">YAML DSL</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">Animation</span>
+                    </div>
+                </div>
+
+                <!-- AI / Software Development -->
+                <div class="service-card relative glass rounded-2xl p-4 sm:p-8 md:p-10 group reveal" style="--accent-from: #1d4ed8; --accent-to: #0ea5e9; transition-delay: 0.4s;">
+                    <div class="flex items-start justify-between mb-4 sm:mb-8">
+                        <div class="icon-wrap w-10 h-10 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                            <i class="fa-solid fa-brain text-base sm:text-2xl text-[#1d4ed8]"></i>
+                        </div>
+                        <span class="font-mono text-xs text-[#9ca3af]">04</span>
+                    </div>
+                    <h3 class="font-display font-bold text-sm sm:text-xl md:text-2xl mb-2 sm:mb-4 text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">AI &amp; Software Development</h3>
+                    <p class="sm:hidden text-[#6b7280] text-[10px] leading-relaxed mb-3">RAG pipelines, vector databases &amp; LLM integrations.</p>
+                    <p class="hidden sm:block text-[#6b7280] text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
+                        Custom RAG pipelines, vector databases, dynamic memory systems, and LLM integrations. Tools that actually learn from usage and get better over time.
+                    </p>
+                    <div class="hidden sm:flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">RAG / pgvector</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">Groq / OpenAI</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">Python</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-mono text-[#374151]" style="background: #f3f4f6; border: 1px solid #e5e7eb;">Edge Functions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         PROCESS SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="relative z-10 py-16 sm:py-24 lg:py-32 border-t border-gray-200 bg-[#f9fafb]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-20">
+                <p class="font-mono text-sm text-[#1d4ed8] tracking-widest uppercase mb-4 reveal">OUR PROCESS</p>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#0f172a] reveal" style="transition-delay: 0.1s;">
+                    How we bring ideas to <span class="text-[#1d4ed8]">life</span>
+                </h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+                <div class="text-center group reveal" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full flex items-center justify-center font-display font-bold text-xl sm:text-2xl text-[#1d4ed8] group-hover:border-[#1d4ed8] transition-all duration-500" style="background: #ffffff; border: 1.5px solid #dbeafe; box-shadow: 0 0 0 4px #eff6ff;">01</div>
+                    <h4 class="font-display font-semibold text-base sm:text-lg mb-2 text-[#0f172a]">Discover</h4>
+                    <p class="text-[#6b7280] text-xs sm:text-sm leading-relaxed">We listen deeply to understand your vision, goals, and the story you want your product to tell.</p>
+                </div>
+                <div class="text-center group reveal" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full flex items-center justify-center font-display font-bold text-xl sm:text-2xl text-[#1d4ed8] group-hover:border-[#1d4ed8] transition-all duration-500" style="background: #ffffff; border: 1.5px solid #dbeafe; box-shadow: 0 0 0 4px #eff6ff;">02</div>
+                    <h4 class="font-display font-semibold text-base sm:text-lg mb-2 text-[#0f172a]">Design</h4>
+                    <p class="text-[#6b7280] text-xs sm:text-sm leading-relaxed">We sketch, prototype, and iterate until every interaction feels effortless and beautiful.</p>
+                </div>
+                <div class="text-center group reveal" style="transition-delay: 0.3s;">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full flex items-center justify-center font-display font-bold text-xl sm:text-2xl text-[#1d4ed8] group-hover:border-[#1d4ed8] transition-all duration-500" style="background: #ffffff; border: 1.5px solid #dbeafe; box-shadow: 0 0 0 4px #eff6ff;">03</div>
+                    <h4 class="font-display font-semibold text-base sm:text-lg mb-2 text-[#0f172a]">Develop</h4>
+                    <p class="text-[#6b7280] text-xs sm:text-sm leading-relaxed">Clean code, rigorous testing, and agile sprints bring the design to life, pixel perfect.</p>
+                </div>
+                <div class="text-center group reveal" style="transition-delay: 0.4s;">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full flex items-center justify-center font-display font-bold text-xl sm:text-2xl text-[#1d4ed8] group-hover:border-[#1d4ed8] transition-all duration-500" style="background: #ffffff; border: 1.5px solid #dbeafe; box-shadow: 0 0 0 4px #eff6ff;">04</div>
+                    <h4 class="font-display font-semibold text-base sm:text-lg mb-2 text-[#0f172a]">Deploy</h4>
+                    <p class="text-[#6b7280] text-xs sm:text-sm leading-relaxed">Seamless launch, continuous monitoring, and ongoing support to keep you ahead of the curve.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         FEATURED WORK / PROJECTS
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="work" class="relative z-10 py-16 sm:py-24 lg:py-32 border-t border-gray-200 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12 sm:mb-20">
+                <div>
+                    <p class="font-mono text-sm text-[#1d4ed8] tracking-widest uppercase mb-4 reveal">SELECTED WORK</p>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-[#0f172a] reveal" style="transition-delay: 0.1s;">
+                        Projects we're<br><span class="text-[#1d4ed8]">proud of</span>
+                    </h2>
+                </div>
+                <p class="text-[#6b7280] max-w-md mt-4 md:mt-0 text-sm sm:text-base reveal" style="transition-delay: 0.2s;">
+                    Real stuff we've built and shipped. Click any project for the full breakdown.
+                </p>
+            </div>
+
+            <!-- FLAGSHIP PROJECTS -->
+            <div class="grid grid-cols-2 gap-3 sm:gap-6 mb-3 sm:mb-6">
+                <!-- Bonhisikha -->
+                <div class="project-card group relative glass rounded-2xl overflow-hidden p-4 sm:p-8 md:p-10 reveal-scale cursor-pointer" data-project="bonhisikha" style="transition-delay: 0.1s;">
+                    <div class="absolute top-0 left-0 w-full h-1" style="background: linear-gradient(90deg, #f59e0b, #ea580c);"></div>
+                    <div class="flex items-start justify-between mb-3 sm:mb-6">
+                        <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                            <i class="fa-solid fa-fire-flame-curved text-base sm:text-2xl text-[#f59e0b]"></i>
+                        </div>
+                        <span class="px-2 sm:px-3 py-1 rounded-full font-mono text-[8px] sm:text-[10px] uppercase tracking-wider" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8;">Flagship</span>
+                    </div>
+                    <h3 class="font-display font-bold text-base sm:text-2xl mb-1 sm:mb-2 text-[#0f172a] group-hover:text-[#f59e0b] transition-colors">Bonhisikha</h3>
+                    <p class="font-mono text-[10px] sm:text-xs text-[#1d4ed8] mb-2 sm:mb-4">AI-Driven Awareness Game &bull; BRAC RHRN &bull; Custom Engine</p>
+                    <p class="hidden sm:block text-[#4b5563] text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6">Built with BRAC's RHRN wing for social awareness. A gamified survey tool running on our custom visual novel engine. First of its kind in Bangladesh.</p>
+                    <div class="hidden sm:flex flex-wrap gap-2 mb-4">
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">Flutter</span>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">Custom Engine</span>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">AI-Driven</span>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">BRAC RHRN</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-[#1d4ed8] text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>View Details</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Wiser -->
+                <div class="project-card group relative glass rounded-2xl overflow-hidden p-4 sm:p-8 md:p-10 reveal-scale cursor-pointer" data-project="wiser" style="transition-delay: 0.2s;">
+                    <div class="absolute top-0 left-0 w-full h-1" style="background: linear-gradient(90deg, #1d4ed8, #0ea5e9);"></div>
+                    <div class="flex items-start justify-between mb-3 sm:mb-6">
+                        <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                            <i class="fa-solid fa-graduation-cap text-base sm:text-2xl text-[#1d4ed8]"></i>
+                        </div>
+                        <span class="px-2 sm:px-3 py-1 rounded-full font-mono text-[8px] sm:text-[10px] uppercase tracking-wider" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8;">Flagship</span>
+                    </div>
+                    <h3 class="font-display font-bold text-base sm:text-2xl mb-1 sm:mb-2 text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">Wiser LMS Platform</h3>
+                    <p class="font-mono text-[10px] sm:text-xs text-[#1d4ed8] mb-2 sm:mb-4">50 Pages &bull; 76 DB Tables &bull; AI-Powered</p>
+                    <p class="hidden sm:block text-[#4b5563] text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6">Full-stack learning management system with student, teacher, and admin portals. 50 responsive pages, course generation, video streaming via Bunny.net, and a 76-table PostgreSQL backend. No frameworks.</p>
+                    <div class="hidden sm:flex flex-wrap gap-2 mb-4">
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">HTML/CSS/JS</span>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">Supabase</span>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">OpenAI GPT-4o</span>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">Bunny.net</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-[#1d4ed8] text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>View Details</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ENGINE PROJECTS -->
+            <div class="grid grid-cols-2 gap-3 sm:gap-6 mb-3 sm:mb-6">
+                <!-- NovaSprite Engine -->
+                <div class="project-card group relative glass rounded-2xl overflow-hidden p-4 sm:p-8 reveal-scale cursor-pointer" data-project="novasprite" style="transition-delay: 0.3s;">
+                    <div class="absolute top-0 left-0 w-full h-1" style="background: linear-gradient(90deg, #7c3aed, #db2777);"></div>
+                    <div class="flex items-center gap-2 sm:gap-4 mb-3 sm:mb-4">
+                        <div class="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                            <i class="fa-solid fa-wand-magic-sparkles text-xs sm:text-lg text-[#1d4ed8]"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm sm:text-xl text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">NovaSprite Engine</h3>
+                            <p class="font-mono text-[9px] sm:text-xs text-[#6b7280]">Custom Visual Novel Game Engine</p>
+                        </div>
+                    </div>
+                    <p class="hidden sm:block text-[#4b5563] text-xs sm:text-sm leading-relaxed mb-4">Visual novel platform with a drag-and-drop editor, custom YAML scripting language (NovaScript), animation engine with 8 easing functions, NVL mode, CG gallery, and rich text. Ships to 6 platforms.</p>
+                    <div class="hidden sm:flex flex-wrap gap-2 mb-3">
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">Flutter</span>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">Custom Engine</span>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">YAML DSL</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-[#1d4ed8] text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>View Details</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- 10 AI Education Tools -->
+                <div class="project-card group relative glass rounded-2xl overflow-hidden p-4 sm:p-8 reveal-scale cursor-pointer" data-project="ai-tools" style="transition-delay: 0.4s;">
+                    <div class="absolute top-0 left-0 w-full h-1" style="background: linear-gradient(90deg, #1d4ed8, #7c3aed);"></div>
+                    <div class="flex items-center gap-2 sm:gap-4 mb-3 sm:mb-4">
+                        <div class="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                            <i class="fa-solid fa-microchip text-xs sm:text-lg text-[#1d4ed8]"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm sm:text-xl text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">10 AI Education Tools</h3>
+                            <p class="font-mono text-[9px] sm:text-xs text-[#6b7280]">RAG + Vector DB + Dynamic Memory</p>
+                        </div>
+                    </div>
+                    <p class="hidden sm:block text-[#4b5563] text-xs sm:text-sm leading-relaxed mb-4">Lesson Planner, Script Generator, Rubrics, Question Papers, Bloom's Analyzer, Smart Notes, Study Planner, Active Recall, Reverse Learning, Coding Playground. Built on RAG, pgvector, and Groq.</p>
+                    <div class="hidden sm:flex flex-wrap gap-2 mb-3">
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">RAG Pipeline</span>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">pgvector</span>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono text-[#374151]" style="background: #f3f4f6;">Groq AI</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-[#1d4ed8] text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>View All 10 Tools</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SMALLER PROJECTS -->
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 mb-3 sm:mb-6">
+                <!-- SmartHub -->
+                <div class="project-card group glass rounded-2xl p-3 sm:p-6 relative overflow-hidden reveal cursor-pointer" data-project="smarthub" style="transition-delay: 0.1s;">
+                    <div class="absolute top-0 left-0 w-full h-[2px]" style="background: linear-gradient(90deg, #7c3aed, #1d4ed8);"></div>
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center mb-2 sm:mb-4" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                        <i class="fa-solid fa-building text-xs sm:text-base text-[#1d4ed8]"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-sm sm:text-lg mb-0.5 sm:mb-1 text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">SmartHub</h4>
+                    <p class="font-mono text-[9px] sm:text-[10px] text-[#6b7280] mb-1 sm:mb-3">Multi-Role Marketplace &bull; App + Web</p>
+                    <p class="hidden sm:block text-[#4b5563] text-xs leading-relaxed mb-3">Student accommodation &amp; services marketplace with 4 user roles, real-time bookings, analytics, and NID verification.</p>
+                    <div class="flex items-center gap-2 text-[#1d4ed8] text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>View Details</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- MindTrack -->
+                <div class="project-card group glass rounded-2xl p-3 sm:p-6 relative overflow-hidden reveal cursor-pointer" data-project="mindtrack" style="transition-delay: 0.2s;">
+                    <div class="absolute top-0 left-0 w-full h-[2px]" style="background: linear-gradient(90deg, #1d4ed8, #0ea5e9);"></div>
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center mb-2 sm:mb-4" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                        <i class="fa-solid fa-brain text-xs sm:text-base text-[#1d4ed8]"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-sm sm:text-lg mb-0.5 sm:mb-1 text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">MindTrack</h4>
+                    <p class="font-mono text-[9px] sm:text-[10px] text-[#6b7280] mb-1 sm:mb-3">AI Cognitive Assessment &bull; App + Web</p>
+                    <p class="hidden sm:block text-[#4b5563] text-xs leading-relaxed mb-3">Evaluates children's cognitive development using Piaget's theory with assessments powered by Groq LLM. Separate flows for parents, teachers, and students.</p>
+                    <div class="flex items-center gap-2 text-[#1d4ed8] text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>View Details</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- SmartRoutine -->
+                <div class="project-card group glass rounded-2xl p-3 sm:p-6 relative overflow-hidden reveal cursor-pointer" data-project="smartroutine" style="transition-delay: 0.3s;">
+                    <div class="absolute top-0 left-0 w-full h-[2px]" style="background: linear-gradient(90deg, #16a34a, #0ea5e9);"></div>
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center mb-2 sm:mb-4" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                        <i class="fa-solid fa-calendar-days text-xs sm:text-base text-[#16a34a]"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-sm sm:text-lg mb-0.5 sm:mb-1 text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">SmartRoutine</h4>
+                    <p class="font-mono text-[9px] sm:text-[10px] text-[#6b7280] mb-1 sm:mb-3">EdTE Scheduler &bull; Mobile App</p>
+                    <p class="hidden sm:block text-[#4b5563] text-xs leading-relaxed mb-3">Class schedule manager for EdTE department at UFT Bangladesh. Student &amp; Teacher portals, offline support, PDF export, color-coded timetables.</p>
+                    <div class="flex items-center gap-2 text-[#1d4ed8] text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>View Details</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Gaming Tournament -->
+                <div class="project-card group glass rounded-2xl p-3 sm:p-6 relative overflow-hidden reveal cursor-pointer" data-project="codm" style="transition-delay: 0.4s;">
+                    <div class="absolute top-0 left-0 w-full h-[2px]" style="background: linear-gradient(90deg, #dc2626, #9f1239);"></div>
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center mb-2 sm:mb-4" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                        <i class="fa-solid fa-trophy text-xs sm:text-base text-[#1d4ed8]"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-sm sm:text-lg mb-0.5 sm:mb-1 text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">CODM Champions League</h4>
+                    <p class="font-mono text-[9px] sm:text-[10px] text-[#6b7280] mb-1 sm:mb-3">Esports Platform &bull; Web</p>
+                    <p class="hidden sm:block text-[#4b5563] text-xs leading-relaxed mb-3">Full esports tournament website for Call of Duty: Mobile with real-time scores, admin panel, team registration, and bracket tracking.</p>
+                    <div class="flex items-center gap-2 text-[#1d4ed8] text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>View Details</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- More Coming Soon -->
+                <div class="group rounded-2xl p-3 sm:p-6 relative overflow-hidden reveal" style="border: 1.5px dashed #d1d5db; transition-delay: 0.6s;">
+                    <div class="flex items-center justify-center h-full min-h-[80px] sm:min-h-[140px]">
+                        <div class="text-center">
+                            <i class="fa-solid fa-plus text-lg sm:text-2xl text-[#9ca3af] mb-2"></i>
+                            <p class="font-mono text-[10px] sm:text-xs text-[#9ca3af]">More coming soon...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         TEAM SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="team" class="relative z-10 py-16 sm:py-24 lg:py-32 border-t" style="border-color: #e5e7eb; background: #f9fafb;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-20">
+                <p class="font-mono text-sm text-[#1d4ed8] tracking-widest uppercase mb-4 reveal">THE TEAM</p>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-[#0f172a] reveal" style="transition-delay: 0.1s;">
+                    Meet the <span style="color: #1d4ed8;">crew</span>
+                </h2>
+                <p class="text-[#4b5563] text-base sm:text-lg mt-4 sm:mt-6 max-w-2xl mx-auto reveal" style="transition-delay: 0.2s;">
+                    Five people. One studio. We design, build, and ship everything ourselves.
+                </p>
+            </div>
+
+            <!-- Lead member full width on mobile -->
+            <div class="mb-4 sm:mb-6 reveal" style="transition-delay: 0.1s;">
+                <div class="team-card">
+                    <div class="team-card-inner glass rounded-2xl p-6 sm:p-8 relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-full h-1" style="background: linear-gradient(90deg, #1d4ed8, #0ea5e9);"></div>
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-8">
+                            <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex-shrink-0">
+                                <div class="avatar-ring absolute inset-0 rounded-full">
+                                    <img src="assets/Md_Tahsan_Islam.jpg" alt="Md Tahsan Islam" class="w-full h-full rounded-full object-cover bg-gray-100" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="text-center sm:text-left flex-1">
+                                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full mb-3" style="background: #dbeafe; border: 1px solid #bfdbfe;">
+                                    <i class="fa-solid fa-crown text-[10px] text-[#1d4ed8]"></i>
+                                    <span class="font-mono text-[10px] text-[#1d4ed8] uppercase tracking-wider">Team Lead</span>
+                                </div>
+                                <h4 class="font-display font-bold text-xl sm:text-2xl text-[#0f172a]">Md Tahsan Islam</h4>
+                                <p class="text-[#4b5563] text-sm mt-1 mb-2">AI Developer + Full-Stack Developer</p>
+                                <p class="text-[#6b7280] text-xs font-mono mb-4">Web &bull; App &bull; Game &bull; Software Development</p>
+                                <div class="flex items-center justify-center sm:justify-start gap-3">
+                                    <a href="https://www.facebook.com/share/1BCQPjtEEG/" target="_blank" rel="noopener" class="team-social w-8 h-8 rounded-full flex items-center justify-center transition-all text-sm" aria-label="Md Tahsan Islam on Facebook">
+                                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                                    </a>
+                                    <a href="https://www.linkedin.com/in/tahsan-islam-babun" target="_blank" rel="noopener" class="team-social w-8 h-8 rounded-full flex items-center justify-center transition-all text-sm" aria-label="Md Tahsan Islam on LinkedIn">
+                                        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                                    </a>
+                                    <button class="cv-view-btn" data-cv="assets/CVs/Tahsan_Islam(Project Manager).pdf" data-name="Md Tahsan Islam" aria-label="View CV of Md Tahsan Islam">
+                                        <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                                        <span>View CV</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other 4 members -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Shanto  -->
+                <div class="team-card reveal" style="transition-delay: 0.5s;">
+                    <div class="team-card-inner glass rounded-2xl p-4 sm:p-6 text-center relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-full h-1" style="background: #1d4ed8;"></div>
+                        <div class="relative w-20 h-20 sm:w-28 sm:h-28 mx-auto mb-4 sm:mb-5">
+                            <div class="avatar-ring absolute inset-0 rounded-full">
+                                <img src="assets/Shanto.jpg" alt="Rifat Faravi Shanto" class="w-full h-full rounded-full object-cover bg-gray-100" loading="lazy">
+                            </div>
+                        </div>
+                        <h4 class="font-display font-bold text-sm sm:text-lg leading-tight text-[#0f172a]">Rifat Faravi Shanto</h4>
+                        <p class="text-[#6b7280] text-[10px] sm:text-xs mt-1 mb-1">Project Manager</p>
+                        <button class="cv-view-btn cv-view-btn-sm mt-2 sm:mt-3" data-cv="assets/CVs/Rifat-Faravi(Mobile Developer).pdf" data-name="Rifat Faravi Shanto" aria-label="View CV of Rifat Faravi Shanto">
+                            <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                            <span>View CV</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Sami -->
+                <div class="team-card reveal" style="transition-delay: 0.2s;">
+                    <div class="team-card-inner glass rounded-2xl p-4 sm:p-6 text-center relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-full h-1" style="background: #1d4ed8;"></div>
+                        <div class="relative w-20 h-20 sm:w-28 sm:h-28 mx-auto mb-4 sm:mb-5">
+                            <div class="avatar-ring absolute inset-0 rounded-full">
+                                <img src="assets/Kazi_Mukaddimur_Rahman_Sami.jpg" alt="Kazi Mukaddimur Rahman Sami" class="w-full h-full rounded-full object-cover bg-gray-100" loading="lazy">
+                            </div>
+                        </div>
+                        <h4 class="font-display font-bold text-sm sm:text-lg leading-tight text-[#0f172a]">Kazi Mukaddimur Rahman Sami</h4>
+                        <p class="text-[#6b7280] text-[10px] sm:text-xs mt-1 mb-1">Full-stack Developer</p>
+                        <p class="text-[#9ca3af] text-[9px] sm:text-[10px] font-mono mb-3 sm:mb-4">Vanilla JS &bull; React &bull; Laravel &bull; Python  </p>
+                        <button class="cv-view-btn cv-view-btn-sm" data-cv="assets/CVs/Kazi_Mukaddimur_Rahman_Sami(Backend Expert).pdf" data-name="Kazi Mukaddimur Rahman Sami" aria-label="View CV of Kazi Mukaddimur Rahman Sami">
+                            <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                            <span>View CV</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Shadiya -->
+                <div class="team-card reveal" style="transition-delay: 0.4s;">
+                    <div class="team-card-inner glass rounded-2xl p-4 sm:p-6 text-center relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-full h-1" style="background: #1d4ed8;"></div>
+                        <div class="relative w-20 h-20 sm:w-28 sm:h-28 mx-auto mb-4 sm:mb-5">
+                            <div class="avatar-ring absolute inset-0 rounded-full">
+                                <img src="assets/Shadiya_Zaman_Tamha.jpg" alt="Shadiya Zaman Tanha" class="w-full h-full rounded-full object-cover bg-gray-100" loading="lazy">
+                            </div>
+                        </div>
+                        <h4 class="font-display font-bold text-sm sm:text-lg leading-tight text-[#0f172a]">Shadiya Zaman Tanha</h4>
+                        <p class="text-[#6b7280] text-[10px] sm:text-xs mt-1 mb-1">UI/UX + App Dev</p>
+                        <p class="text-[#9ca3af] text-[9px] sm:text-[10px] font-mono mb-3 sm:mb-4">C &bull; C++ &bull; Flutter &bull; Dart &bull; DSA</p>
+                        <button class="cv-view-btn cv-view-btn-sm" data-cv="assets/CVs/Shadiya_Zaman_Tanha(UI-UX Designer).pdf" data-name="Shadiya Zaman Tanha" aria-label="View CV of Shadiya Zaman Tanha">
+                            <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                            <span>View CV</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Mufrid -->
+                <div class="team-card reveal" style="transition-delay: 0.3s;">
+                    <div class="team-card-inner glass rounded-2xl p-4 sm:p-6 text-center relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-full h-1" style="background: #1d4ed8;"></div>
+                        <div class="relative w-20 h-20 sm:w-28 sm:h-28 mx-auto mb-4 sm:mb-5">
+                            <div class="avatar-ring absolute inset-0 rounded-full">
+                                <img src="assets/Mufrid_Johanee.jpg" alt="Mufrid Johanee" class="w-full h-full rounded-full object-cover bg-gray-100" loading="lazy">
+                            </div>
+                        </div>
+                        <h4 class="font-display font-bold text-sm sm:text-lg text-[#0f172a]">Mufrid Johanee</h4>
+                        <p class="text-[#6b7280] text-[10px] sm:text-xs mt-1 mb-1">Backend Developer</p>
+                        <p class="text-[#9ca3af] text-[9px] sm:text-[10px] font-mono mb-3 sm:mb-4">C &bull; Python &bull; Laravel </p>
+                        <button class="cv-view-btn cv-view-btn-sm" data-cv="assets/CVs/Mufrid_Johanee(Security Specialist).pdf" data-name="Mufrid Johanee" aria-label="View CV of Mufrid Johanee">
+                            <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                            <span>View CV</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Mansura  -->
+                <div class="team-card reveal" style="transition-delay: 0.5s;">
+                    <div class="team-card-inner glass rounded-2xl p-4 sm:p-6 text-center relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-full h-1" style="background: #1d4ed8;"></div>
+                        <div class="relative w-20 h-20 sm:w-28 sm:h-28 mx-auto mb-4 sm:mb-5">
+                            <div class="avatar-ring absolute inset-0 rounded-full">
+                                <img src="assets/Mansura_Anan_Mita.jpg" alt="Mansura Anan Mita" class="w-full h-full rounded-full object-cover bg-gray-100" loading="lazy">
+                            </div>
+                        </div>
+                        <h4 class="font-display font-bold text-sm sm:text-lg leading-tight text-[#0f172a]">Mansura Anan Mita</h4>
+                        <p class="text-[#6b7280] text-[10px] sm:text-xs mt-1 mb-1">Idea Generator</p>
+                        <p class="text-[#9ca3af] text-[9px] sm:text-[10px] font-mono mb-3 sm:mb-4">HTML &bull; CSS &bull; JS &bull; C &bull; C++ </p>
+                        <button class="cv-view-btn cv-view-btn-sm" data-cv="assets/CVs/Mansura_Anan_Mita_CV.pdf" data-name="Mansura Anan Mita" aria-label="View CV of Mansura Anan Mita">
+                            <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                            <span>View CV</span>
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         WHY US SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="relative z-10 py-16 sm:py-24 lg:py-32 border-t" style="border-color: #e5e7eb;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-20">
+                <p class="font-mono text-sm text-[#1d4ed8] tracking-widest uppercase mb-4 reveal">WHY BABUNTOO ACADEMY</p>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#0f172a] reveal" style="transition-delay: 0.1s;">
+                    Why clients <span style="color: #1d4ed8;">choose us</span>
+                </h2>
+            </div>
+            <div class="grid grid-cols-3 gap-3 sm:gap-6">
+                <div class="glass rounded-xl sm:rounded-2xl p-3 sm:p-6 md:p-8 reveal" style="transition-delay: 0.1s;">
+                    <div class="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-6" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                        <i class="fa-solid fa-memory text-sm sm:text-xl text-[#1d4ed8]"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-xs sm:text-base md:text-lg mb-1.5 sm:mb-3 text-[#0f172a]">Persistent AI Memory</h4>
+                    <p class="sm:hidden text-[#4b5563] text-[10px] leading-relaxed">Our tools remember past conversations and improve from them.</p>
+                    <p class="hidden sm:block text-[#4b5563] text-xs md:text-sm leading-relaxed">Our tools don't start fresh every time. With custom RAG pipelines and dynamic memory, they remember what happened before and give better results each time.</p>
+                </div>
+                <div class="glass rounded-xl sm:rounded-2xl p-3 sm:p-6 md:p-8 reveal" style="transition-delay: 0.2s;">
+                    <div class="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-6" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                        <i class="fa-solid fa-gears text-sm sm:text-xl text-[#1d4ed8]"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-xs sm:text-base md:text-lg mb-1.5 sm:mb-3 text-[#0f172a]">Full-Stack Ownership</h4>
+                    <p class="sm:hidden text-[#4b5563] text-[10px] leading-relaxed">We build the engines and tools others rely on.</p>
+                    <p class="hidden sm:block text-[#4b5563] text-xs md:text-sm leading-relaxed">We don't just use tools, we build them. From NovaSprite's visual novel engine to Bonhisikha's awareness platform, we create the technology others build on.</p>
+                </div>
+                <div class="glass rounded-xl sm:rounded-2xl p-3 sm:p-6 md:p-8 reveal" style="transition-delay: 0.3s;">
+                    <div class="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-6" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                        <i class="fa-solid fa-rocket text-sm sm:text-xl text-[#1d4ed8]"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-xs sm:text-base md:text-lg mb-1.5 sm:mb-3 text-[#0f172a]">Production-Ready Delivery</h4>
+                    <p class="sm:hidden text-[#4b5563] text-[10px] leading-relaxed">We ship real products, not demos. Ready from day one.</p>
+                    <p class="hidden sm:block text-[#4b5563] text-xs md:text-sm leading-relaxed">76-table databases. 50-page web platforms. 10-tool suites. We don't do demos. Everything we ship is built for real users from day one.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         CONTACT SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="contact" class="relative z-10 py-16 sm:py-24 lg:py-32 border-t" style="border-color: #e5e7eb; background: #f9fafb;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-10 sm:gap-16 items-start">
+                <div>
+                    <p class="font-mono text-sm text-[#1d4ed8] tracking-widest uppercase mb-4 reveal">GET IN TOUCH</p>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-[#0f172a] mb-4 sm:mb-6 reveal" style="transition-delay: 0.1s;">
+                        Let's discuss<br>your <span style="color: #1d4ed8;">project</span>
+                    </h2>
+                    <p class="text-[#4b5563] text-base sm:text-lg leading-relaxed mb-8 sm:mb-12 reveal" style="transition-delay: 0.2s;">
+                        Whether you need a mobile app, a web platform, or a custom tool, we'd love to hear about it. Drop us a message and we'll get back within 24 hours.
+                    </p>
+
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex items-center gap-4 reveal" style="transition-delay: 0.3s;">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl glass-bright flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-envelope contact-icon" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-[#6b7280]">Email Us</p>
+                                <p class="font-medium text-sm sm:text-base text-[#0f172a]">babuntooacademy@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 reveal" style="transition-delay: 0.4s;">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl glass-bright flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-location-dot contact-icon" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-[#6b7280]">Location</p>
+                                <p class="font-medium text-sm sm:text-base text-[#0f172a]">Bangladesh. Working Worldwide</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 reveal" style="transition-delay: 0.5s;">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl glass-bright flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-clock contact-icon" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-[#6b7280]">Response Time</p>
+                                <p class="font-medium text-sm sm:text-base text-[#0f172a]">Within 24 hours</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 sm:p-8 md:p-10 reveal" style="transition-delay: 0.2s;">
+                    <form id="contactForm" class="space-y-4 sm:space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-4 sm:gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-[#374151] mb-2">Your Name <span class="text-red-500" aria-hidden="true">*</span></label>
+                                <input type="text" id="contactName" required aria-required="true" class="form-input w-full px-4 py-3 rounded-xl text-sm" placeholder="Your full name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-[#374151] mb-2">Email <span class="text-red-500" aria-hidden="true">*</span></label>
+                                <input type="email" id="contactEmail" required aria-required="true" class="form-input w-full px-4 py-3 rounded-xl text-sm" placeholder="you@example.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-[#374151] mb-2">Service Interested In</label>
+                            <select id="contactService" class="form-input w-full px-4 py-3 rounded-xl text-sm appearance-none" style="background-image: url('data:image/svg+xml;utf8,<svg fill=\'%236b7280\' viewBox=\'0 0 24 24\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M7 10l5 5 5-5H7z\'/></svg>'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.2rem;">
+                                <option value="">Choose a service...</option>
+                                <option value="web">Web Development</option>
+                                <option value="app">App Development</option>
+                                <option value="game">Game Development</option>
+                                <option value="ai">AI &amp; Software Development</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-[#374151] mb-2">Project Details <span class="text-red-500" aria-hidden="true">*</span></label>
+                            <textarea rows="5" id="contactDetails" required aria-required="true" class="form-input w-full px-4 py-3 rounded-xl text-sm resize-none" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit" id="contactSubmit" class="btn-cta w-full py-4 rounded-xl font-bold text-sm tracking-wide relative overflow-hidden">
+                            <span class="relative z-10 flex items-center justify-center gap-2">
+                                Send Message
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            </span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         FOOTER
+         ═══════════════════════════════════════════════════════════════ -->
+    <footer class="relative z-10 py-10 sm:py-16" style="background: #0f172a; border-top: 1px solid rgba(255,255,255,0.08);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12 mb-10 sm:mb-16">
+                <div class="sm:col-span-2">
+                    <a href="#home" class="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+                        <img src="assets/icon.png" alt="BabunToo Academy" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-contain">
+                        <span class="font-display font-bold text-lg sm:text-xl" style="color: #f1f5f9;">BabunToo <span style="color: #60a5fa;">Academy</span></span>
+                    </a>
+                    <p class="text-sm leading-relaxed max-w-sm mb-4 sm:mb-6" style="color: #94a3b8;">
+                        Five developers from Bangladesh who care about writing good code and shipping things that actually work.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://www.facebook.com/share/1BCQPjtEEG/" target="_blank" rel="noopener" class="footer-social w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300" style="color: #94a3b8;">
+                            <i class="fa-brands fa-facebook-f text-lg"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/tahsan-islam-babun" target="_blank" rel="noopener" class="footer-social w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300" style="color: #94a3b8;">
+                            <i class="fa-brands fa-linkedin-in text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-semibold mb-4 sm:mb-6" style="color: #f1f5f9;">Quick Links</h4>
+                    <ul class="space-y-2 sm:space-y-3">
+                        <li><a href="#services" class="footer-link text-sm">Services</a></li>
+                        <li><a href="#work" class="footer-link text-sm">Our Work</a></li>
+                        <li><a href="#team" class="footer-link text-sm">Our Team</a></li>
+                        <li><a href="#contact" class="footer-link text-sm">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-semibold mb-4 sm:mb-6" style="color: #f1f5f9;">Services</h4>
+                    <ul class="space-y-2 sm:space-y-3">
+                        <li><a href="#services" class="footer-link text-sm">Web Development</a></li>
+                        <li><a href="#services" class="footer-link text-sm">App Development</a></li>
+                        <li><a href="#services" class="footer-link text-sm">Game Development</a></li>
+                        <li><a href="#services" class="footer-link text-sm">AI &amp; Software</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4" style="border-top: 1px solid rgba(255,255,255,0.08);">
+                <p class="text-xs sm:text-sm" style="color: #64748b;">
+                    &copy; <span id="year"></span> BabunToo Academy. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
