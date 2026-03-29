@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Tycoon</title>
+  <link rel="stylesheet" href="/styles/ui.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+  <div id="ui-overlay">
+    <div id="top-bar">
+      <span>💰 $<span id="money-display">10000</span></span>
+      <span>📈 Income: $<span id="income-display">0</span>/10s</span>
+      <span>🏙️ Population: <span id="population-display">0</span></span>
+    </div>
+    <div id="category-tabs">
+      <button class="tab-btn tab-active" data-category="buildings">BUILDINGS</button>
+      <button class="tab-btn" data-category="roads">ROADS</button>
+      <button class="tab-btn" data-category="nature">NATURE</button>
+      <button class="tab-btn" data-category="decorations">DECORATIONS</button>
+      <button class="tab-btn" data-category="vehicles">VEHICLES</button>
+      <button class="tab-btn" data-category="demolish">DEMOLISH</button>
+    </div>
+    <div id="build-panel"></div>
+    <div id="message-overlay"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

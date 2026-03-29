@@ -1,0 +1,30 @@
+name: tetris
+description: A classic Tetris game built with Flutter. Built with Tahsan.
+publish_to: "none"
+version: 2.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  overlay_support: ^2.1.0
+  flame_audio: ^2.11.10
+  vector_math: ^2.1.4
+  shared_preferences: ^2.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/material.png
+    - assets/audios/
+flutter_intl:
+  enabled: true
