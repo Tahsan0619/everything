@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Leader Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* style.css */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #100D2A;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #100D2A;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #007bff;
+    font-size: 24px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 8px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+    font-size: 16px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.selected-logo {
+    margin-left: 10px;
+    max-width: 150px;
+    max-height: 150px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+button {
+    padding: 12px 24px;
+    background-color: black;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 16px;
+    text-transform: uppercase;
+    font-weight: bold;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+
+.member-details {
+    display: none;
+}
+
+.member-details .member-group {
+    display: flex;
+    align-items: center;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.member-details label {
+    flex: 1;
+    margin-right: 10px;
+    color: #555;
+    font-size: 16px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.member-details input[type="text"] {
+    flex: 2;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 12px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+    font-size: 16px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.member-details input[type="text"]:focus {
+    border-color: #007bff;
+}
+
+button[type="submit"] {
+    width: 100%;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.container h2,
+.form-group label,
+input[type="text"],
+input[type="password"],
+select,
+.logo-container,
+.selected-logo,
+button,
+.member-details label,
+.member-details input[type="text"],
+button[type="submit"] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+    </style>
+</head>
+<body>
+    <div class="container" >
+        <h2>Team Leader Registration</h2>
+        <form action="login.php" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="team-logo" style="color: white;">Choose Team Logo:</label>
+                <div class="logo-container">
+                    <input type="file" id="team-logo" name="team-logo" accept="image/*" style="display: none;">
+                    <button type="button" id="choose-logo-btn" style="color: white;" >Choose Logo</button>
+                    <button type="button" id="preview-logo-btn" style="display: none;">Preview</button>
+                </div>
+                <span id="selected-logo" class="selected-logo"></span>
+            </div>
+            <div class="form-group">
+                <label for="team-name" style="color: white;" >Team Name:</label>
+                <input type="text" id="team-name" name="team-name" required>
+            </div>
+            <div class="form-group">
+                <label for="player-count" style="color: white;" >Number of Players:</label>
+                <select id="player-count" name="player-count" required>
+                    <option value="">Select Player Count</option>
+                    <option value="5">5 Players</option>
+                    <option value="6">6 Players</option>
+                    <option value="7">7 Players</option>
+                    <!-- Add more options if needed -->
+                </select>
+            </div>
+            <div id="member-details" class="member-details">
+                <!-- Member fields will be added dynamically here -->
+            </div>
+            <div style="height: 25px;"></div>
+            <button type="submit" style="color: white;">Sign Up</button>
+        </form>
+        <div style="height: 25px;"></div>
+        <button style="background-color: lightblue; margin-left: 56.5%;"><a href="Signin.html">Already registered?</a></button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+<script>
+    // script.js
+
+document.getElementById('choose-logo-btn').addEventListener('click', function() {
+    document.getElementById('team-logo').click();
+});
+
+document.getElementById('team-logo').addEventListener('change', function(event) {
+    var input = event.target;
+    var selectedLogo = document.getElementById('selected-logo');
+    var logoContainer = document.getElementById('logo-container');
+
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+
+        reader.onload = function (e) {
+            selectedLogo.innerHTML = '';
+            var img = document.createElement('img');
+            img.src = e.target.result;
+            img.style.maxWidth = '100px';
+            img.style.maxHeight = '100px';
+            selectedLogo.appendChild(img);
+            var reselectButton = document.createElement('button');
+            reselectButton.type = 'button';
+            reselectButton.textContent = 'Reselect';
+            reselectButton.onclick = function() {
+                input.value = ''; // Clear file input
+                selectedLogo.innerHTML = ''; // Clear preview
+                logoContainer.style.display = 'flex'; // Show the Choose Logo button again
+            };
+            selectedLogo.appendChild(reselectButton);
+            logoContainer.style.display = 'none'; // Hide the Choose Logo button
+        };
+
+        reader.readAsDataURL(input.files[0]);
+    }
+});
+
+document.getElementById('player-count').addEventListener('change', function() {
+    var playerCount = parseInt(this.value);
+    var memberDetails = document.getElementById('member-details');
+    memberDetails.innerHTML = ''; // Clear previous member details
+
+    if (playerCount > 0) {
+        for (var i = 1; i <= playerCount; i++) {
+            var memberGroup = document.createElement('div');
+            memberGroup.classList.add('member-group');
+
+            var nameLabel = document.createElement('label');
+            nameLabel.htmlFor = 'member' + i + '-name';
+            nameLabel.textContent = 'Member ' + i + ' Name:';
+            memberGroup.appendChild(nameLabel);
+
+            var nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.id = 'member' + i + '-name';
+            nameInput.name = 'member' + i + '-name';
+            memberGroup.appendChild(nameInput);
+
+            var roleLabel = document.createElement('label');
+            roleLabel.htmlFor = 'member' + i + '-role';
+            roleLabel.textContent = 'Member ' + i + ' Role:';
+            memberGroup.appendChild(roleLabel);
+
+            var roleInput = document.createElement('input');
+            roleInput.type = 'text';
+            roleInput.id = 'member' + i + '-role';
+            roleInput.name = 'member' + i + '-role';
+            memberGroup.appendChild(roleInput);
+
+            memberDetails.appendChild(memberGroup);
+        }
+        memberDetails.style.display = 'block'; // Show member details after player count selection
+    } else {
+        memberDetails.style.display = 'none'; // Hide member details if no player count selected
+    }
+});
+
+</script>
+</html>

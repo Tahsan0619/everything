@@ -1,0 +1,26 @@
+/*------------------------------------------------------------------------------
+
+    Template Name: Zmagazine - HTML Magazine Template for Blogging and News Sites. 
+    Template URI: https://themeforest.net/user/nilartstudio
+    Description: Zmagazine is a unique website template designed in html with a simple & beautiful look. There is an excellent solution for creating clean, wonderful and trending material design blog, magazine, news site or any other purposes websites.
+    Author: Nilartstudio
+    Author URI: http://Nilartstudio.com
+    Version: 1.0
+
+	Note: This core style file includes all external plugins css file.
+
+-------------------------------------------------------------------------------*/
+
+	@import url("font-awesome.min.css");
+	@import url("https://devsnews.com/template/zmagazine/zmagazine/css/plugins/animate.css/");
+	@import url("https://devsnews.com/template/zmagazine/zmagazine/css/plugins/jquery-ui.min.css/");
+	@import url("https://devsnews.com/template/zmagazine/zmagazine/css/plugins/bootstrap-select.min.css/");
+	@import url("https://devsnews.com/template/zmagazine/zmagazine/css/plugins/bootstrap-datepicker.min.css/");
+	@import url("shortcode/default.css");
+	/*@import url("shortcode/preloader.css");*/
+	@import url("https://devsnews.com/template/zmagazine/zmagazine/css/plugins/owl.carousel.css/");
+	@import url("https://devsnews.com/template/zmagazine/zmagazine/css/plugins/youtube.video.css/");
+	@import url("https://devsnews.com/template/zmagazine/zmagazine/css/plugins/playeraudio.css/");
+	@import url("https://devsnews.com/template/zmagazine/zmagazine/css/plugins/jquery.mCustomScrollbar.min.css/");
+	@import url("https://devsnews.com/template/zmagazine/zmagazine/css/plugins/lightbox.css/");
+	@import url("https://devsnews.com/template/zmagazine/zmagazine/css/plugins/meanmenu.min.css/");

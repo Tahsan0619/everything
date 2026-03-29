@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template Marketplace</title>
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --success: #16a34a;
+  --overlay: rgba(0,0,0,0.5);
+  --danger: #dc2626;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.header-search {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+}
+
+.header-search input {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+  background: var(--bg);
+}
+
+.header-search input:focus {
+  border-color: var(--primary);
+}
+
+.header-search::before {
+  content: '\2315';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.header-count {
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   CARD GRID
+   ============================================================ */
+.gallery {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .header { flex-wrap: wrap; }
+  .header-search { max-width: 100%; order: 3; width: 100%; }
+}
+
+/* ============================================================
+   TEMPLATE CARD
+   ============================================================ */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, transform 0.2s;
+  position: relative;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.card-thumb {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+  background: #e9ecef;
+  cursor: pointer;
+}
+
+.card-thumb iframe {
+  width: 1440px;
+  height: 900px;
+  border: none;
+  transform: scale(0.28);
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.card-selected-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--success);
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  z-index: 2;
+  display: none;
+}
+
+.card.selected .card-selected-badge {
+  display: flex;
+}
+
+.card-body {
+  padding: 16px;
+}
+
+.card-name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-demos-count {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.card-actions button {
+  flex: 1;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1.5px solid var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ============================================================
+   DEMO LIST DRAWER (Screen 2)
+   ============================================================ */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.drawer-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 400px;
+  max-width: 100%;
+  background: var(--card-bg);
+  z-index: 201;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drawer-header-info h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.drawer-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--muted);
+  line-height: 1;
+  padding: 4px;
+}
+
+.drawer-close:hover {
+  color: var(--text);
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+.demo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+.demo-row:hover {
+  background: var(--bg);
+}
+
+.demo-row-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 12px;
+}
+
+.drawer-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================================
+   FULL-SCREEN PREVIEW (Screen 3)
+   ============================================================ */
+.preview-overlay {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+
+.preview-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.preview-bar {
+  height: 50px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.preview-bar-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-frame {
+  flex: 1;
+  border: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================
+   SELECTION BOTTOM BAR (Screen 4)
+   ============================================================ */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 150;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.15);
+}
+
+.bottom-bar.visible {
+  transform: translateY(0);
+}
+
+.bottom-bar-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.bottom-bar .btn {
+  background: #fff;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.bottom-bar .btn:hover {
+  opacity: 0.9;
+}
+
+/* Selection tray */
+.tray-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: 160;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.tray-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tray {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 70vh;
+  background: var(--card-bg);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  z-index: 161;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.tray.open {
+  transform: translateY(0);
+}
+
+.tray-header {
+  padding: 20px 24px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tray-header h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.tray-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 24px;
+}
+
+.tray-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tray-item-info {
+  flex: 1;
+}
+
+.tray-item-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.tray-item-demos {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.tray-item-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.tray-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ============================================================
+   QUOTATION MODAL (Screen 5)
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+  padding: 20px;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.95);
+  transition: transform 0.3s;
+}
+
+.modal-overlay.open .modal {
+  transform: scale(1);
+}
+
+.modal-header {
+  padding: 20px 24px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 4px;
+}
+
+.modal-close:hover {
+  color: var(--text);
+}
+
+.modal-body {
+  padding: 0 24px 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.form-group label .req {
+  color: var(--danger);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-error {
+  font-size: 0.78rem;
+  color: var(--danger);
+  margin-top: 4px;
+  display: none;
+}
+
+.form-group.has-error input,
+.form-group.has-error textarea {
+  border-color: var(--danger);
+}
+
+.form-group.has-error .form-error {
+  display: block;
+}
+
+.order-summary {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.order-summary h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.order-summary-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 3px 0;
+}
+
+.order-summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.thank-you {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.thank-you h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  color: var(--success);
+}
+
+.thank-you p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   NO RESULTS
+   ============================================================ */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+}
+
+.no-results h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-logo">Template Marketplace</div>
+  <div class="header-search">
+    <input type="text" id="searchInput" placeholder="Search templates...">
+  </div>
+  <div class="header-count" id="headerCount"></div>
+</header>
+
+<!-- GALLERY GRID -->
+<main class="gallery">
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- DEMO LIST DRAWER (Screen 2) -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div class="drawer-header-info">
+      <h2 id="drawerName"></h2>
+    </div>
+    <button class="drawer-close" id="drawerClose">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-footer">
+    <button class="btn btn-primary btn-block" id="drawerSelectBtn"></button>
+  </div>
+</aside>
+
+<!-- FULL-SCREEN PREVIEW (Screen 3) -->
+<div class="preview-overlay" id="previewOverlay">
+  <div class="preview-bar">
+    <span class="preview-bar-title" id="previewTitle"></span>
+    <button class="btn btn-sm btn-primary" id="previewSelectBtn"></button>
+    <button class="btn btn-sm btn-outline" id="previewBackBtn">Back to Demos</button>
+    <button class="btn btn-sm btn-outline" id="previewCloseBtn">&times; Close</button>
+  </div>
+  <iframe class="preview-frame" id="previewFrame" sandbox="allow-same-origin allow-scripts"></iframe>
+</div>
+
+<!-- BOTTOM BAR (Screen 4) -->
+<div class="bottom-bar" id="bottomBar">
+  <span class="bottom-bar-text" id="bottomBarText"></span>
+  <button class="btn" id="bottomBarBtn">View My Selection</button>
+</div>
+
+<!-- SELECTION TRAY -->
+<div class="tray-overlay" id="trayOverlay"></div>
+<div class="tray" id="tray">
+  <div class="tray-header">
+    <h2>My Selection</h2>
+    <button class="drawer-close" id="trayClose">&times;</button>
+  </div>
+  <div class="tray-body" id="trayBody"></div>
+  <div class="tray-footer">
+    <button class="btn btn-primary" id="trayQuoteBtn">Request Quotation &rarr;</button>
+  </div>
+</div>
+
+<!-- QUOTATION MODAL (Screen 5) -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Request Quotation</h2>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* =============================================================================
+   TEMPLATE DATA ARRAY
+   =============================================================================
+   HOW TO ADD / REMOVE TEMPLATES:
+   ──────────────────────────────
+   1. Each object in the `templates` array represents one validated template folder.
+   2. To ADD a template:
+      - Verify the folder has: >=4 files, at least one .css, at least one .js,
+        and an index.html with valid links.
+      - Add a new object with a unique `id`, a human-readable `name`,
+        the `folder` path relative to this index.html,
+        an optional `thumbnail` path (set null for iframe fallback),
+        and a `demos` array listing the pages to preview.
+   3. To REMOVE a template: delete its object from the array.
+   4. The `folder` path must use forward slashes and be relative to this file.
+   ============================================================================= */
+
+const templates = [
+  {
+    id: 1,
+    name: "Anvogue — Fashion E-Commerce",
+    folder: "All Websites/anvogue-html.vercel.app",
+    thumbnail: null,
+    demos: [
+      { label: "Home",               file: "All Websites/anvogue-html.vercel.app/index.html" },
+      { label: "Fashion Style 2",    file: "All Websites/anvogue-html.vercel.app/fashion2.html" },
+      { label: "Fashion Style 3",    file: "All Websites/anvogue-html.vercel.app/fashion3.html" },
+      { label: "Cosmetic Store",     file: "All Websites/anvogue-html.vercel.app/cosmetic1.html" },
+      { label: "Jewelry Store",      file: "All Websites/anvogue-html.vercel.app/jewelry.html" },
+      { label: "Furniture Store",    file: "All Websites/anvogue-html.vercel.app/furniture.html" },
+      { label: "Organic / Natural",  file: "All Websites/anvogue-html.vercel.app/organic.html" },
+      { label: "Marketplace",        file: "All Websites/anvogue-html.vercel.app/marketplace.html" },
+      { label: "Product Page",       file: "All Websites/anvogue-html.vercel.app/product-default.html" },
+      { label: "Shop Default",       file: "All Websites/anvogue-html.vercel.app/shop-default.html" },
+      { label: "Cart",               file: "All Websites/anvogue-html.vercel.app/cart.html" },
+      { label: "Checkout",           file: "All Websites/anvogue-html.vercel.app/checkout.html" },
+      { label: "Blog",               file: "All Websites/anvogue-html.vercel.app/blog-default.html" },
+      { label: "About",              file: "All Websites/anvogue-html.vercel.app/about.html" },
+      { label: "Contact",            file: "All Websites/anvogue-html.vercel.app/contact.html" },
+    ]
+  },
+  {
+    id: 2,
+    name: "Galactic — Gaming & eSports",
+    folder: "All Websites/galactic",
+    thumbnail: null,
+    demos: [
+      { label: "Home",              file: "All Websites/galactic/index.html" },
+      { label: "Home Style 2",      file: "All Websites/galactic/index-2.html" },
+      { label: "About",             file: "All Websites/galactic/about.html" },
+      { label: "Upcoming Matches",  file: "All Websites/galactic/upcoming-matches.html" },
+      { label: "Match Details",     file: "All Websites/galactic/match-details.html" },
+      { label: "Our Gamers",        file: "All Websites/galactic/our-gamers.html" },
+      { label: "Player Details",    file: "All Websites/galactic/player-details.html" },
+      { label: "Stream Schedule",   file: "All Websites/galactic/stream-schedule.html" },
+      { label: "Shop",              file: "All Websites/galactic/shop.html" },
+      { label: "Shop Details",      file: "All Websites/galactic/shop-details.html" },
+      { label: "Blog",              file: "All Websites/galactic/blog-classic.html" },
+      { label: "Blog Details",      file: "All Websites/galactic/blog-details.html" },
+      { label: "Sponsors",          file: "All Websites/galactic/sponsors.html" },
+      { label: "Contact",           file: "All Websites/galactic/contact.html" },
+      { label: "FAQ",               file: "All Websites/galactic/faq-page.html" },
+      { label: "Cart",              file: "All Websites/galactic/cart.html" },
+      { label: "Checkout",          file: "All Websites/galactic/checkout.html" },
+    ]
+  },
+  {
+    id: 3,
+    name: "Gaming Tournament",
+    folder: "All Websites/Gaming Tournament",
+    thumbnail: null,
+    demos: [
+      { label: "Home",                 file: "All Websites/Gaming Tournament/index.html" },
+      { label: "Fixture",              file: "All Websites/Gaming Tournament/Fixture.html" },
+      { label: "Group Stage",          file: "All Websites/Gaming Tournament/Group_Stage.html" },
+      { label: "Bracket",              file: "All Websites/Gaming Tournament/Higher_Lower_Bracket.html" },
+      { label: "Match Details",        file: "All Websites/Gaming Tournament/Match_Details.html" },
+      { label: "Player Profile",       file: "All Websites/Gaming Tournament/Player_Profile.html" },
+      { label: "Player Ranking",       file: "All Websites/Gaming Tournament/Player_Ranking.html" },
+      { label: "Team 1",              file: "All Websites/Gaming Tournament/Team_1.html" },
+      { label: "Login",               file: "All Websites/Gaming Tournament/Login.html" },
+      { label: "Sign In",             file: "All Websites/Gaming Tournament/Signin.html" },
+    ]
+  },
+  {
+    id: 4,
+    name: "Gull — Admin Dashboard",
+    folder: "All Websites/gull-html-laravel.ui-lib.com",
+    thumbnail: null,
+    demos: [
+      { label: "Dashboard",     file: "All Websites/gull-html-laravel.ui-lib.com/index.html" },
+      { label: "Accordion",     file: "All Websites/gull-html-laravel.ui-lib.com/accordion.html" },
+      { label: "Alerts",        file: "All Websites/gull-html-laravel.ui-lib.com/alerts.html" },
+      { label: "Badges",        file: "All Websites/gull-html-laravel.ui-lib.com/badges.html" },
+      { label: "Buttons",       file: "All Websites/gull-html-laravel.ui-lib.com/buttons.html" },
+      { label: "Carousel",      file: "All Websites/gull-html-laravel.ui-lib.com/carousel.html" },
+      { label: "Data Tables",   file: "All Websites/gull-html-laravel.ui-lib.com/datatables.html" },
+      { label: "Lists",         file: "All Websites/gull-html-laravel.ui-lib.com/lists.html" },
+      { label: "Modals",        file: "All Websites/gull-html-laravel.ui-lib.com/modals.html" },
+      { label: "Popover",       file: "All Websites/gull-html-laravel.ui-lib.com/popover.html" },
+      { label: "Tables",        file: "All Websites/gull-html-laravel.ui-lib.com/tables.html" },
+      { label: "Tabs",          file: "All Websites/gull-html-laravel.ui-lib.com/tabs.html" },
+    ]
+  },
+  {
+    id: 5,
+    name: "Midone — Multi-Theme Admin",
+    folder: "All Websites/midone-html.vercel.app",
+    thumbnail: null,
+    demos: [
+      { label: "Main Dashboard",       file: "All Websites/midone-html.vercel.app/index.html" },
+      { label: "Enigma — Dashboard",   file: "All Websites/midone-html.vercel.app/enigma-side-menu-dashboard-overview-1-page.html" },
+      { label: "Enigma — Users",       file: "All Websites/midone-html.vercel.app/enigma-side-menu-users-page.html" },
+      { label: "Enigma — Inbox",       file: "All Websites/midone-html.vercel.app/enigma-side-menu-inbox-page.html" },
+      { label: "Enigma — Calendar",    file: "All Websites/midone-html.vercel.app/enigma-side-menu-calendar-page.html" },
+      { label: "Icewall — Dashboard",  file: "All Websites/midone-html.vercel.app/icewall-side-menu-dashboard-overview-1-page.html" },
+      { label: "Icewall — Blog",       file: "All Websites/midone-html.vercel.app/icewall-side-menu-blog-page.html" },
+      { label: "Rubick — Dashboard",   file: "All Websites/midone-html.vercel.app/rubick-side-menu-dashboard-overview-1-page.html" },
+      { label: "Rubick — Products",    file: "All Websites/midone-html.vercel.app/rubick-side-menu-add-product-page.html" },
+      { label: "Tinker — Dashboard",   file: "All Websites/midone-html.vercel.app/tinker-side-menu-dashboard-overview-1-page.html" },
+      { label: "Tinker — Profile",     file: "All Websites/midone-html.vercel.app/tinker-side-menu-update-profile-page.html" },
+      { label: "Tinker — Login",       file: "All Websites/midone-html.vercel.app/tinker-side-menu-login-page.html" },
+    ]
+  },
+  {
+    id: 6,
+    name: "NFTMart — NFT Marketplace",
+    folder: "All Websites/nftmart",
+    thumbnail: null,
+    demos: [
+      { label: "Home v1",          file: "All Websites/nftmart/index.html" },
+      { label: "Home v2",          file: "All Websites/nftmart/home-v2.html" },
+      { label: "Home v3",          file: "All Websites/nftmart/home-v3.html" },
+      { label: "Home v4",          file: "All Websites/nftmart/home-v4.html" },
+      { label: "Explore v1",       file: "All Websites/nftmart/explore-v1.html" },
+      { label: "Explore v2",       file: "All Websites/nftmart/explore-v2.html" },
+      { label: "Collection v1",    file: "All Websites/nftmart/collection-v1.html" },
+      { label: "Live Auction",     file: "All Websites/nftmart/live-auction.html" },
+      { label: "Product Details",  file: "All Websites/nftmart/product-details.html" },
+      { label: "Profile",          file: "All Websites/nftmart/profile.html" },
+      { label: "All Creators",     file: "All Websites/nftmart/all-creators.html" },
+      { label: "NFT Ranking",      file: "All Websites/nftmart/nft-rank.html" },
+      { label: "Blog",             file: "All Websites/nftmart/blog.html" },
+      { label: "About",            file: "All Websites/nftmart/about.html" },
+      { label: "Contact",          file: "All Websites/nftmart/contact.html" },
+      { label: "FAQs",             file: "All Websites/nftmart/FAQs.html" },
+    ]
+  },
+  {
+    id: 7,
+    name: "Porto — Premium E-Commerce",
+    folder: "All Websites/porto_ecommerce",
+    thumbnail: null,
+    demos: [
+      { label: "Main Home",     file: "All Websites/porto_ecommerce/index.html" },
+      { label: "Demo 1",        file: "All Websites/porto_ecommerce/demo1.html" },
+      { label: "Demo 2",        file: "All Websites/porto_ecommerce/demo2.html" },
+      { label: "Demo 5",        file: "All Websites/porto_ecommerce/demo5.html" },
+      { label: "Demo 10",       file: "All Websites/porto_ecommerce/demo10.html" },
+      { label: "Demo 15",       file: "All Websites/porto_ecommerce/demo15.html" },
+      { label: "Demo 20",       file: "All Websites/porto_ecommerce/demo20.html" },
+      { label: "Demo 30",       file: "All Websites/porto_ecommerce/demo30.html" },
+      { label: "About",         file: "All Websites/porto_ecommerce/about.html" },
+      { label: "Product Page",  file: "All Websites/porto_ecommerce/product.html" },
+      { label: "Blog",          file: "All Websites/porto_ecommerce/blog.html" },
+      { label: "Cart",          file: "All Websites/porto_ecommerce/cart.html" },
+      { label: "Checkout",      file: "All Websites/porto_ecommerce/checkout.html" },
+      { label: "Contact",       file: "All Websites/porto_ecommerce/contact.html" },
+      { label: "Wishlist",      file: "All Websites/porto_ecommerce/wishlist.html" },
+    ]
+  },
+  {
+    id: 8,
+    name: "Sintix — Gaming Theme",
+    folder: "All Websites/sintix",
+    thumbnail: null,
+    demos: [
+      { label: "Home",          file: "All Websites/sintix/index.html" },
+      { label: "Home Style 2",  file: "All Websites/sintix/index-2.html" },
+      { label: "Home Style 3",  file: "All Websites/sintix/index-3.html" },
+      { label: "Home Style 4",  file: "All Websites/sintix/index-4.html" },
+      { label: "About",         file: "All Websites/sintix/about.html" },
+      { label: "Games",         file: "All Websites/sintix/games.html" },
+      { label: "Game Details",  file: "All Websites/sintix/game-details.html" },
+      { label: "Team",          file: "All Websites/sintix/team.html" },
+      { label: "Gallery",       file: "All Websites/sintix/gallery.html" },
+      { label: "Blog Grid",     file: "All Websites/sintix/blog-grid.html" },
+      { label: "Blog Single",   file: "All Websites/sintix/blog-single.html" },
+      { label: "Blog",          file: "All Websites/sintix/blog.html" },
+      { label: "Contact",       file: "All Websites/sintix/contact.html" },
+    ]
+  },
+  {
+    id: 9,
+    name: "Talos — Multi-Demo E-Commerce",
+    folder: "All Websites/talos",
+    thumbnail: null,
+    demos: [
+      { label: "Home",           file: "All Websites/talos/index.html" },
+      { label: "Home 2",         file: "All Websites/talos/index-2.html" },
+      { label: "Home 3",         file: "All Websites/talos/index-3.html" },
+      { label: "Demo 2",         file: "All Websites/talos/index2.html" },
+      { label: "Demo 3",         file: "All Websites/talos/index3.html" },
+      { label: "Demo 4",         file: "All Websites/talos/index4.html" },
+      { label: "Demo 5",         file: "All Websites/talos/index5.html" },
+      { label: "About",          file: "All Websites/talos/page-about.html" },
+      { label: "Shop Cart",      file: "All Websites/talos/page-shop-cart.html" },
+      { label: "Shop Checkout",  file: "All Websites/talos/page-shop-checkout.html" },
+      { label: "Product v1",     file: "All Websites/talos/page-shop-single-v1.html" },
+      { label: "Shop List v1",   file: "All Websites/talos/page-shop-list-v1.html" },
+      { label: "Blog Grid",      file: "All Websites/talos/page-blog-grid.html" },
+      { label: "Dashboard",      file: "All Websites/talos/page-dashboard.html" },
+      { label: "Contact",        file: "All Websites/talos/page-contact.html" },
+      { label: "FAQ",            file: "All Websites/talos/page-faq.html" },
+      { label: "Login",          file: "All Websites/talos/page-login.html" },
+    ]
+  },
+  {
+    id: 10,
+    name: "Techno — Modern E-Commerce",
+    folder: "All Websites/techno-html",
+    thumbnail: null,
+    demos: [
+      { label: "Home",              file: "All Websites/techno-html/index.html" },
+      { label: "Home v2",           file: "All Websites/techno-html/index-v2.html" },
+      { label: "Home v3",           file: "All Websites/techno-html/index-v3.html" },
+      { label: "Home v4",           file: "All Websites/techno-html/index-v4.html" },
+      { label: "Home v5",           file: "All Websites/techno-html/index-v5.html" },
+      { label: "About",             file: "All Websites/techno-html/about.html" },
+      { label: "Shop",              file: "All Websites/techno-html/shop.html" },
+      { label: "Shop v2",           file: "All Websites/techno-html/shop-v2.html" },
+      { label: "Single Product",    file: "All Websites/techno-html/single-product.html" },
+      { label: "Cart",              file: "All Websites/techno-html/shop-cart.html" },
+      { label: "Checkout",          file: "All Websites/techno-html/shop-checkout.html" },
+      { label: "Categories",        file: "All Websites/techno-html/categories.html" },
+      { label: "Blog",              file: "All Websites/techno-html/blog.html" },
+      { label: "Blog Single",       file: "All Websites/techno-html/blog-single.html" },
+      { label: "Contact",           file: "All Websites/techno-html/contact.html" },
+      { label: "FAQ",               file: "All Websites/techno-html/faq.html" },
+      { label: "Compare",           file: "All Websites/techno-html/compare.html" },
+      { label: "Wishlist",          file: "All Websites/techno-html/wishlist.html" },
+    ]
+  },
+  {
+    id: 11,
+    name: "Uomo — Premium Fashion Store",
+    folder: "All Websites/uomo-html.flexkitux.com",
+    thumbnail: null,
+    demos: [
+      { label: "Main Home",            file: "All Websites/uomo-html.flexkitux.com/index.html" },
+      { label: "Demo 1 — Home",        file: "All Websites/uomo-html.flexkitux.com/Demo1/index.html" },
+      { label: "Demo 1 — About",       file: "All Websites/uomo-html.flexkitux.com/Demo1/about.html" },
+      { label: "Demo 1 — Shop",        file: "All Websites/uomo-html.flexkitux.com/Demo1/shop1.html" },
+      { label: "Demo 1 — Product",     file: "All Websites/uomo-html.flexkitux.com/Demo1/product1_simple.html" },
+      { label: "Demo 1 — Cart",        file: "All Websites/uomo-html.flexkitux.com/Demo1/shop_cart.html" },
+      { label: "Demo 1 — Checkout",    file: "All Websites/uomo-html.flexkitux.com/Demo1/shop_checkout.html" },
+      { label: "Demo 1 — Blog",        file: "All Websites/uomo-html.flexkitux.com/Demo1/blog_list1.html" },
+      { label: "Demo 1 — Contact",     file: "All Websites/uomo-html.flexkitux.com/Demo1/contact.html" },
+      { label: "Demo 1 — Lookbook",    file: "All Websites/uomo-html.flexkitux.com/Demo1/lookbook.html" },
+      { label: "Demo 1 — Login",       file: "All Websites/uomo-html.flexkitux.com/Demo1/login_register.html" },
+      { label: "Demo 1 — FAQ",         file: "All Websites/uomo-html.flexkitux.com/Demo1/faq.html" },
+    ]
+  },
+  {
+    id: 12,
+    name: "Wolmart — Mega E-Commerce",
+    folder: "All Websites/wolmart",
+    thumbnail: null,
+    demos: [
+      { label: "Home",            file: "All Websites/wolmart/index.html" },
+      { label: "Home Style 2",    file: "All Websites/wolmart/index-2.html" },
+      { label: "Demo 1",          file: "All Websites/wolmart/demo1.html" },
+      { label: "Demo 2",          file: "All Websites/wolmart/demo2.html" },
+      { label: "Demo 3",          file: "All Websites/wolmart/demo3.html" },
+      { label: "Demo Dark",       file: "All Websites/wolmart/demo-dark.html" },
+      { label: "Demo RTL",        file: "All Websites/wolmart/demo-rtl.html" },
+      { label: "About Us",        file: "All Websites/wolmart/about-us.html" },
+      { label: "Product Default", file: "All Websites/wolmart/product-default.html" },
+      { label: "Product Gallery", file: "All Websites/wolmart/product-gallery.html" },
+      { label: "Shop Grid 3-Col", file: "All Websites/wolmart/shop-grid-3cols.html" },
+      { label: "Blog",            file: "All Websites/wolmart/blog.html" },
+      { label: "Post Single",     file: "All Websites/wolmart/post-single.html" },
+      { label: "Cart",            file: "All Websites/wolmart/cart.html" },
+      { label: "Checkout",        file: "All Websites/wolmart/checkout.html" },
+      { label: "Contact Us",      file: "All Websites/wolmart/contact-us.html" },
+      { label: "Vendor Store",    file: "All Websites/wolmart/vendor-dokan-store.html" },
+      { label: "Elements",        file: "All Websites/wolmart/elements.html" },
+    ]
+  },
+  {
+    id: 13,
+    name: "Zeomart — Multi-Vendor Store",
+    folder: "All Websites/zeomart-html",
+    thumbnail: null,
+    demos: [
+      { label: "Home",           file: "All Websites/zeomart-html/index.html" },
+      { label: "Home 2",         file: "All Websites/zeomart-html/index-2.html" },
+      { label: "Home 3",         file: "All Websites/zeomart-html/index-3.html" },
+      { label: "Demo 2",         file: "All Websites/zeomart-html/index2.html" },
+      { label: "Demo 3",         file: "All Websites/zeomart-html/index3.html" },
+      { label: "Demo 4",         file: "All Websites/zeomart-html/index4.html" },
+      { label: "About",          file: "All Websites/zeomart-html/page-about.html" },
+      { label: "Shop List v1",   file: "All Websites/zeomart-html/page-shop-list-v1.html" },
+      { label: "Product v1",     file: "All Websites/zeomart-html/page-shop-single-v1.html" },
+      { label: "Cart",           file: "All Websites/zeomart-html/page-shop-cart.html" },
+      { label: "Checkout",       file: "All Websites/zeomart-html/page-shop-checkout.html" },
+      { label: "Blog Grid",      file: "All Websites/zeomart-html/page-blog-grid.html" },
+      { label: "Blog Details",   file: "All Websites/zeomart-html/page-blog-details.html" },
+      { label: "Dashboard",      file: "All Websites/zeomart-html/page-dashboard.html" },
+      { label: "Contact",        file: "All Websites/zeomart-html/page-contact.html" },
+      { label: "FAQ",            file: "All Websites/zeomart-html/page-faq.html" },
+      { label: "Login",          file: "All Websites/zeomart-html/page-login.html" },
+      { label: "Vendor List",    file: "All Websites/zeomart-html/page-vendor-list.html" },
+    ]
+  },
+  {
+    id: 14,
+    name: "zMagazine — News / Blog",
+    folder: "All Websites/zmagazine",
+    thumbnail: null,
+    demos: [
+      { label: "Home",         file: "All Websites/zmagazine/index.html" },
+      { label: "Home Style 2", file: "All Websites/zmagazine/index-2.html" },
+    ]
+  }
+];
+
+
+/* =============================================================================
+   STATE
+   ============================================================================= */
+let selectedIds = [];       // array of template ids
+let currentDrawerId = null; // template id shown in drawer
+let currentPreview = null;  // { templateId, demoIndex }
+let searchQuery = '';
+
+/* =============================================================================
+   UTILITY HELPERS
+   ============================================================================= */
+function isSelected(id) {
+  return selectedIds.includes(id);
+}
+
+function toggleSelection(id) {
+  if (isSelected(id)) {
+    selectedIds = selectedIds.filter(x => x !== id);
+  } else {
+    selectedIds.push(id);
+  }
+  renderAll();
+}
+
+function getTemplate(id) {
+  return templates.find(t => t.id === id);
+}
+
+function escapeHtml(str) {
+  var d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+/* =============================================================================
+   RENDER — CARD GRID (Screen 1)
+   ============================================================================= */
+function renderGrid() {
+  var grid = document.getElementById('grid');
+  var filtered = templates.filter(function(t) {
+    if (!searchQuery) return true;
+    return t.name.toLowerCase().indexOf(searchQuery.toLowerCase()) !== -1;
+  });
+
+  document.getElementById('headerCount').textContent = filtered.length + ' template' + (filtered.length !== 1 ? 's' : '');
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="no-results"><h3>No templates found</h3><p>Try a different search term.</p></div>';
+    return;
+  }
+
+  var html = '';
+  for (var i = 0; i < filtered.length; i++) {
+    var t = filtered[i];
+    var sel = isSelected(t.id);
+    html += '<div class="card' + (sel ? ' selected' : '') + '" data-id="' + t.id + '">';
+    html += '<div class="card-selected-badge">&#10003;</div>';
+    html += '<div class="card-thumb" onclick="openDrawer(' + t.id + ')">';
+    html += '<iframe src="' + escapeHtml(t.folder + '/index.html') + '" loading="lazy" tabindex="-1"></iframe>';
+    html += '</div>';
+    html += '<div class="card-body">';
+    html += '<div class="card-name">' + escapeHtml(t.name) + '</div>';
+    html += '<div class="card-meta">';
+    html += '<span class="card-demos-count">' + t.demos.length + ' demo' + (t.demos.length !== 1 ? 's' : '') + '</span>';
+    html += '</div>';
+    html += '<div class="card-actions">';
+    html += '<button class="btn btn-outline btn-sm" onclick="openDrawer(' + t.id + ')">View Demos</button>';
+    if (sel) {
+      html += '<button class="btn btn-danger btn-sm" onclick="event.stopPropagation();toggleSelection(' + t.id + ')">Remove</button>';
+    } else {
+      html += '<button class="btn btn-primary btn-sm" onclick="event.stopPropagation();toggleSelection(' + t.id + ')">Add to Selection</button>';
+    }
+    html += '</div></div></div>';
+  }
+  grid.innerHTML = html;
+}
+
+/* =============================================================================
+   RENDER — DEMO LIST DRAWER (Screen 2)
+   ============================================================================= */
+function openDrawer(id) {
+  currentDrawerId = id;
+  var t = getTemplate(id);
+  document.getElementById('drawerName').textContent = t.name;
+
+  var body = document.getElementById('drawerBody');
+  var html = '';
+  for (var i = 0; i < t.demos.length; i++) {
+    html += '<div class="demo-row">';
+    html += '<span class="demo-row-label">' + escapeHtml(t.demos[i].label) + '</span>';
+    html += '<button class="btn btn-primary btn-sm" onclick="openPreview(' + t.id + ',' + i + ')">Preview</button>';
+    html += '</div>';
+  }
+  body.innerHTML = html;
+
+  updateDrawerBtn();
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.add('open');
+}
+
+function updateDrawerBtn() {
+  var btn = document.getElementById('drawerSelectBtn');
+  if (isSelected(currentDrawerId)) {
+    btn.textContent = 'Remove from Selection';
+    btn.className = 'btn btn-danger btn-block';
+  } else {
+    btn.textContent = 'Add to Selection';
+    btn.className = 'btn btn-primary btn-block';
+  }
+}
+
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+  currentDrawerId = null;
+}
+
+/* =============================================================================
+   RENDER — FULL-SCREEN PREVIEW (Screen 3)
+   ============================================================================= */
+function openPreview(templateId, demoIndex) {
+  currentPreview = { templateId: templateId, demoIndex: demoIndex };
+  var t = getTemplate(templateId);
+  var d = t.demos[demoIndex];
+
+  document.getElementById('previewTitle').textContent = t.name + ' — ' + d.label;
+  document.getElementById('previewFrame').src = d.file;
+  updatePreviewBtn();
+
+  document.getElementById('previewOverlay').classList.add('open');
+}
+
+function updatePreviewBtn() {
+  if (!currentPreview) return;
+  var btn = document.getElementById('previewSelectBtn');
+  if (isSelected(currentPreview.templateId)) {
+    btn.textContent = 'Remove';
+    btn.className = 'btn btn-sm btn-danger';
+  } else {
+    btn.textContent = 'Add to Selection';
+    btn.className = 'btn btn-sm btn-primary';
+  }
+}
+
+function closePreview() {
+  document.getElementById('previewOverlay').classList.remove('open');
+  document.getElementById('previewFrame').src = '';
+  currentPreview = null;
+}
+
+function backToDemos() {
+  if (currentPreview) {
+    var tid = currentPreview.templateId;
+    closePreview();
+    openDrawer(tid);
+  }
+}
+
+/* =============================================================================
+   RENDER — BOTTOM BAR & SELECTION TRAY (Screen 4)
+   ============================================================================= */
+function renderBottomBar() {
+  var bar = document.getElementById('bottomBar');
+  if (selectedIds.length === 0) {
+    bar.classList.remove('visible');
+    return;
+  }
+  bar.classList.add('visible');
+  document.getElementById('bottomBarText').textContent =
+    selectedIds.length + ' template' + (selectedIds.length !== 1 ? 's' : '') + ' selected';
+}
+
+function openTray() {
+  var body = document.getElementById('trayBody');
+  var html = '';
+  for (var i = 0; i < selectedIds.length; i++) {
+    var t = getTemplate(selectedIds[i]);
+    var demoLabels = t.demos.map(function(d) { return d.label; }).join(', ');
+    html += '<div class="tray-item">';
+    html += '<div class="tray-item-info">';
+    html += '<div class="tray-item-name">' + escapeHtml(t.name) + '</div>';
+    html += '<div class="tray-item-demos">' + escapeHtml(demoLabels) + '</div>';
+    html += '</div>';
+    html += '<div class="tray-item-actions">';
+    html += '<button class="btn btn-danger btn-sm" onclick="toggleSelection(' + t.id + ');openTray()">Remove</button>';
+    html += '</div>';
+    html += '</div>';
+  }
+  body.innerHTML = html || '<p style="text-align:center;color:var(--muted);padding:30px">No templates selected.</p>';
+  document.getElementById('tray').classList.add('open');
+  document.getElementById('trayOverlay').classList.add('open');
+}
+
+function closeTray() {
+  document.getElementById('tray').classList.remove('open');
+  document.getElementById('trayOverlay').classList.remove('open');
+}
+
+/* =============================================================================
+   RENDER — QUOTATION MODAL (Screen 5)
+   ============================================================================= */
+function openModal() {
+  closeTray();
+  var body = document.getElementById('modalBody');
+
+  // Build order summary
+  var summaryHtml = '<div class="order-summary"><h4>Selected Templates</h4>';
+  for (var i = 0; i < selectedIds.length; i++) {
+    var t = getTemplate(selectedIds[i]);
+    summaryHtml += '<div class="order-summary-item"><span>' + escapeHtml(t.name) + '</span></div>';
+  }
+  summaryHtml += '<div class="order-summary-total"><span>Total Templates</span><span>' + selectedIds.length + '</span></div>';
+  summaryHtml += '</div>';
+
+  var html = '';
+  html += '<form id="quoteForm" onsubmit="return submitQuote(event)">';
+  html += '<div class="form-group" id="fg-name"><label>Full Name <span class="req">*</span></label>';
+  html += '<input type="text" id="qName" placeholder="Your full name"><div class="form-error">Please enter your name.</div></div>';
+  html += '<div class="form-group" id="fg-email"><label>Email Address <span class="req">*</span></label>';
+  html += '<input type="email" id="qEmail" placeholder="you@example.com"><div class="form-error">Please enter a valid email.</div></div>';
+  html += '<div class="form-group"><label>Phone Number</label>';
+  html += '<input type="text" id="qPhone" placeholder="Optional"></div>';
+  html += '<div class="form-group"><label>Message / Special Requirements</label>';
+  html += '<textarea id="qMessage" placeholder="Any specific requirements..."></textarea></div>';
+  html += summaryHtml;
+  html += '<button type="submit" class="btn btn-primary btn-block">Submit Request</button>';
+  html += '</form>';
+
+  body.innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function submitQuote(e) {
+  e.preventDefault();
+  var valid = true;
+  var name = document.getElementById('qName').value.trim();
+  var email = document.getElementById('qEmail').value.trim();
+
+  var fgName = document.getElementById('fg-name');
+  var fgEmail = document.getElementById('fg-email');
+  fgName.classList.remove('has-error');
+  fgEmail.classList.remove('has-error');
+
+  if (!name) {
+    fgName.classList.add('has-error');
+    valid = false;
+  }
+
+  // Simple email validation
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    fgEmail.classList.add('has-error');
+    valid = false;
+  }
+
+  if (!valid) return false;
+
+  // Show thank-you message
+  document.getElementById('modalBody').innerHTML =
+    '<div class="thank-you">' +
+    '<h3>&#10003; Thank You!</h3>' +
+    '<p>We\'ve received your request and will contact you within 24 hours.</p>' +
+    '</div>';
+
+  // Clear selection
+  selectedIds = [];
+  renderAll();
+  return false;
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+/* =============================================================================
+   RENDER ALL
+   ============================================================================= */
+function renderAll() {
+  renderGrid();
+  renderBottomBar();
+  if (currentDrawerId) updateDrawerBtn();
+  if (currentPreview) updatePreviewBtn();
+}
+
+/* =============================================================================
+   EVENT LISTENERS
+   ============================================================================= */
+// Search
+document.getElementById('searchInput').addEventListener('input', function(e) {
+  searchQuery = e.target.value;
+  renderGrid();
+});
+
+// Drawer
+document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+document.getElementById('drawerOverlay').addEventListener('click', closeDrawer);
+document.getElementById('drawerSelectBtn').addEventListener('click', function() {
+  if (currentDrawerId) {
+    toggleSelection(currentDrawerId);
+    updateDrawerBtn();
+  }
+});
+
+// Preview
+document.getElementById('previewCloseBtn').addEventListener('click', closePreview);
+document.getElementById('previewBackBtn').addEventListener('click', backToDemos);
+document.getElementById('previewSelectBtn').addEventListener('click', function() {
+  if (currentPreview) {
+    toggleSelection(currentPreview.templateId);
+    updatePreviewBtn();
+  }
+});
+
+// Bottom bar & tray
+document.getElementById('bottomBarBtn').addEventListener('click', openTray);
+document.getElementById('trayClose').addEventListener('click', closeTray);
+document.getElementById('trayOverlay').addEventListener('click', closeTray);
+document.getElementById('trayQuoteBtn').addEventListener('click', openModal);
+
+// Modal
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    if (document.getElementById('previewOverlay').classList.contains('open')) {
+      closePreview();
+      if (currentDrawerId) openDrawer(currentDrawerId);
+    } else if (document.getElementById('modalOverlay').classList.contains('open')) {
+      closeModal();
+    } else if (document.getElementById('tray').classList.contains('open')) {
+      closeTray();
+    } else if (document.getElementById('drawer').classList.contains('open')) {
+      closeDrawer();
+    }
+  }
+});
+
+/* =============================================================================
+   INITIAL RENDER
+   ============================================================================= */
+renderAll();
+
+</script>
+</body>
+</html>

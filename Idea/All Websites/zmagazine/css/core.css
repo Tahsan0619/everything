@@ -1,0 +1,13 @@
+/*------------------------------------------------------------------------------
+Zmagazine - Magazine HTML TemplateTheme Name
+Author: nilArtStudio
+Version: 1
+Design and Developed by: bm.rafi2
+
+Note: This core style file includes all external plugins css file.
+
+-------------------------------------------------------------------------------*/
+
+@import url("font-awesome.min.css");
+@import url("https://devsnews.com/template/zmagazine/css/plugins/animate.css/");
+@import url("shortcode/default.css");

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 
+    - primary meta tags
+  -->
+  <title>GG Presents CODM Champions League!</title>
+  <meta name="title" content="CODM Championship!">
+  <meta name="description" content="This is an esports and gaming website">
+
+  <!-- 
+    - favicon
+  -->
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+
+  <!-- 
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700&family=Work+Sans:wght@600&display=swap"
+    rel="stylesheet">
+
+  <!-- 
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- 
+    - preload images
+  -->
+  <link rel="preload" as="image" href="./assets/images/hero-banner.png">
+  <link rel="preload" as="image" href="./assets/images/hero-banner-bg.png">
+<style>
+
+
+.match-details {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 50px auto;
+    max-width: 1000px;
+    background: linear-gradient(145deg, #007BFF, #0043A1);
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+
+.team {
+    width: 40%;
+    text-align: center;
+    color: #fff;
+    position: relative;
+}
+
+.team-logo {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 10px;
+    display: block;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.team-logo:hover {
+    transform: scale(1.1);
+}
+
+.vs {
+    width: 20%;
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: #fff;
+    animation: vs-fade 1.5s infinite alternate;
+}
+
+@keyframes vs-fade {
+    from {
+        opacity: 0.5;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.stats {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+.stats li {
+    background: rgba(255, 255, 255, 0.2);
+    margin: 5px 0;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.stats li:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.team h2 {
+    margin: 10px 0;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="match-details">
+    <div class="team" id="team1">
+        <img src="path/to/team1-logo.png" alt="Team A Logo" class="team-logo">
+        <h2>Team A</h2>
+        <ul class="stats"></ul>
+    </div>
+    <div class="vs">
+        <h2>VS</h2>
+    </div>
+    <div class="team" id="team2">
+        <img src="path/to/team2-logo.png" alt="Team B Logo" class="team-logo">
+        <h2>Team B</h2>
+        <ul class="stats"></ul>
+    </div>
+</div>
+    
+
+    
+
+
+<footer class="footer">
+
+    <div class="section footer-top">
+      <div class="container">
+
+        <div class="footer-brand">
+
+          <a href="index.html" class="logo">
+            <img src="./assets/images/logo.svg" width="150" height="73" loading="lazy" alt="">
+          </a>
+
+          <p class="footer-text"style="color: white;">
+            Let's start the new future of gaming
+          </p>
+        </div>
+
+        <div class="footer-list">
+
+          <p class="title footer-list-title has-after">Useful Links</p>
+
+          <ul>
+
+            <li>
+              <a href="Group_Stage.html" class="footer-link">Tournaments</a>
+            </li>
+
+            <li>
+              <a href="https://www.facebook.com/The.Broken.Empire007?mibextid=ZbWKwL" class="footer-link">Contact Us</a>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <div class="footer-list">
+
+          <p class="title footer-list-title has-after">Contact Us</p>
+
+          <div class="contact-item">
+            <span class="span">Location:</span>
+
+            <address class="contact-link"style="color: white;">
+             Bangladesh
+            </address>
+          </div>
+
+          <div class="contact-item">
+            <span class="span">Join Us:</span>
+
+            <a href="mailto:Info@unigine.com" class="contact-link"style="color: white;">ziaulislam1002@gmail.com</a>
+          </div>
+
+          <div class="contact-item">
+            <span class="span">Phone:</span>
+
+            <a href="tel:+12345678910" class="contact-link" style="color: white;">
+              +880 1402 061830</a>
+          </div>
+
+        </div>
+
+        <div class="footer-list">
+
+          <p class="title footer-list-title has-after">Message US</p>
+
+          <form action="./index.html" method="get" class="footer-form">
+            
+
+            <a href="https://www.facebook.com/The.Broken.Empire007?mibextid=ZbWKwL"  class="btn">Message me</a>
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+
+        <p class="copyright"style="color: white;">
+          &copy; 2024 The Broken Empire All Rights Reserved.
+        </p>
+
+      </div>
+    </div>
+
+</footer>
+
+
+
+
+
+  <!-- 
+    - #BACK TO TOP
+  -->
+
+  <a href="#top" class="back-top-btn" aria-label="back to top" data-back-top-btn>
+    <ion-icon name="arrow-up-outline" aria-hidden="true"></ion-icon>
+  </a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="animations.js"></script>
+<script src="profile.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const team1 = {
+        name: 'Team A',
+        logo: 'path/to/team1-logo.png',
+        stats: {
+            kills: 25,
+            assists: 10,
+            bombsPlanted: 3,
+            bombsDefused: 2,
+            totalMatchPoints: 15
+        }
+    };
+
+    const team2 = {
+        name: 'Team B',
+        logo: 'path/to/team2-logo.png',
+        stats: {
+            kills: 20,
+            assists: 15,
+            bombsPlanted: 2,
+            bombsDefused: 3,
+            totalMatchPoints: 14
+        }
+    };
+
+    updateTeamDetails('team1', team1);
+    updateTeamDetails('team2', team2);
+});
+
+function updateTeamDetails(teamId, team) {
+    const teamElement = document.getElementById(teamId);
+    const teamLogo = teamElement.querySelector('.team-logo');
+    const teamName = teamElement.querySelector('h2');
+    const statsList = teamElement.querySelector('.stats');
+
+    teamLogo.src = team.logo;
+    teamName.textContent = team.name;
+    statsList.innerHTML = `
+        <li>Kills: ${team.stats.kills}</li>
+        <li>Assists: ${team.stats.assists}</li>
+        <li>Bombs Planted: ${team.stats.bombsPlanted}</li>
+        <li>Bombs Defused: ${team.stats.bombsDefused}</li>
+        <li>Total Match Points: ${team.stats.totalMatchPoints}</li>
+    `;
+}
+
+</script>
+
+</body>
+</html>

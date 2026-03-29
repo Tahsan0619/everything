@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 
+    - primary meta tags
+  -->
+  <title>GG Presents CODM Champions League!</title>
+  <meta name="title" content="CODM Championship!">
+  <meta name="description" content="This is an esports and gaming website">
+
+  <!-- 
+    - favicon
+  -->
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+
+  <!-- 
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700&family=Work+Sans:wght@600&display=swap"
+    rel="stylesheet">
+
+  <!-- 
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- 
+    - preload images
+  -->
+  <link rel="preload" as="image" href="./assets/images/hero-banner.png">
+  <link rel="preload" as="image" href="./assets/images/hero-banner-bg.png">
+<style>
+    /* Reset and base styles */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+
+/* Header styles */
+.header {
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/header-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-content {
+    text-align: center;
+    color: #fff;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    padding: 10px 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Container styles */
+.Profile_Content {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Cover photo styles */
+.cover {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.cover-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Profile section styles */
+.profile {
+    display: flex;
+    align-items: center;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-name {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.profile-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.detail {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.label {
+    font-weight: bold;
+    color: #666;
+}
+
+.value {
+    color: #333;
+}
+
+/* Details section styles */
+.details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.info-section {
+    border-radius: 10px;
+    padding: 10px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.info-label {
+    font-weight: bold;
+    color: #666;
+}
+
+.info-value {
+    font-size: 1.2rem;
+    color: #333;
+}
+
+</style>
+</head>
+<body>
+<div class="Profile_Content">
+    <div style="padding: 15px; padding-left: 37%;">
+        <a href="Group_Stage.html"><img src="assets/Team-Images/Team_12.webp" alt="Player Picture" class="profile-pic" style=""></a>
+    </div>
+    <h1 style="text-align: center;"><a href="Group_Stage.html">Mairala Force</a></h1>
+</div>
+<div class="Profile_Content">
+    <div class="profile">
+        <div class="profile-header">
+            <img src="assets/Team-Images/Team_12.webp" alt="Player Picture" class="profile-pic">
+            <div class="profile-info">
+                <div class="profile-name">MF丨CUPìD</div>
+                <div class="profile-details">
+                    <div class="detail">
+                        <span class="label">Position:</span>
+                        <span class="value">Leader</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="details">
+        <div class="info-section">
+            <div class="info-label">Kills:</div>
+            <div class="info-value" id="killCount">9</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Assists:</div>
+            <div class="info-value" id="assistNumber">1</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Bomb Plant/Defuse:</div>
+            <div class="info-value" id="deaths">1</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Total Points:</div>
+            <div class="info-value" id="wins">33</div>
+        </div>
+    </div>
+</div>
+<br>
+<div class="Profile_Content">
+    <div class="profile">
+        <div class="profile-header">
+            <img src="assets/Team-Images/Team_12.webp" alt="Player Picture" class="profile-pic">
+            <div class="profile-info">
+                <div class="profile-name">MF丨Farci</div>
+                <div class="profile-details">
+                    <div class="detail">
+                        <span class="label">Position:</span>
+                        <span class="value">Member</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="details">
+        <div class="info-section">
+            <div class="info-label">Kills:</div>
+            <div class="info-value" id="killCount">2</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Assists:</div>
+            <div class="info-value" id="assistNumber">0</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Bomb Plant/Defuse:</div>
+            <div class="info-value" id="deaths">0</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Total Points:</div>
+            <div class="info-value" id="wins">6</div>
+        </div>
+    </div>
+</div>
+<br>
+<div class="Profile_Content">
+    <div class="profile">
+        <div class="profile-header">
+            <img src="assets/Team-Images/Team_12.webp" alt="Player Picture" class="profile-pic">
+            <div class="profile-info">
+                <div class="profile-name">MF丨龍RONIN</div>
+                <div class="profile-details">
+                    <div class="detail">
+                        <span class="label">Position:</span>
+                        <span class="value">Member</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="details">
+        <div class="info-section">
+            <div class="info-label">Kills:</div>
+            <div class="info-value" id="killCount">15</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Assists:</div>
+            <div class="info-value" id="assistNumber">5</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Bomb Plant/Defuse:</div>
+            <div class="info-value" id="deaths">1</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Total Points:</div>
+            <div class="info-value" id="wins">55</div>
+        </div>
+    </div>
+</div>
+<br>
+<div class="Profile_Content">
+    <div class="profile">
+        <div class="profile-header">
+            <img src="assets/Team-Images/Team_12.webp" alt="Player Picture" class="profile-pic">
+            <div class="profile-info">
+                <div class="profile-name">Sleepy.闇</div>
+                <div class="profile-details">
+                    <div class="detail">
+                        <span class="label">Position:</span>
+                        <span class="value">Member</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="details">
+        <div class="info-section">
+            <div class="info-label">Kills:</div>
+            <div class="info-value" id="killCount">25</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Assists:</div>
+            <div class="info-value" id="assistNumber">9</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Bomb Plant/Defuse:</div>
+            <div class="info-value" id="deaths">2</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Total Points:</div>
+            <div class="info-value" id="wins">94</div>
+        </div>
+    </div>
+</div>
+<br>
+<div class="Profile_Content">
+    <div class="profile">
+        <div class="profile-header">
+            <img src="assets/Team-Images/Team_12.webp" alt="Player Picture" class="profile-pic">
+            <div class="profile-info">
+                <div class="profile-name">Mr.BOT~</div>
+                <div class="profile-details">
+                    <div class="detail">
+                        <span class="label">Position:</span>
+                        <span class="value">Member</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="details">
+        <div class="info-section">
+            <div class="info-label">Kills:</div>
+            <div class="info-value" id="killCount">27</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Assists:</div>
+            <div class="info-value" id="assistNumber">10</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Bomb Plant/Defuse:</div>
+            <div class="info-value" id="deaths">1</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Total Points:</div>
+            <div class="info-value" id="wins">96</div>
+        </div>
+    </div>
+</div>
+<br>
+<div class="Profile_Content">
+    <div class="profile">
+        <div class="profile-header">
+            <img src="assets/Team-Images/Team_12.webp" alt="Player Picture" class="profile-pic">
+            <div class="profile-info">
+                <div class="profile-name">.PLUTONIUM</div>
+                <div class="profile-details">
+                    <div class="detail">
+                        <span class="label">Position:</span>
+                        <span class="value">Sub</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="details">
+        <div class="info-section">
+            <div class="info-label">Kills:</div>
+            <div class="info-value" id="killCount">15</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Assists:</div>
+            <div class="info-value" id="assistNumber">4</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Bomb Plant/Defuse:</div>
+            <div class="info-value" id="deaths">0</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Total Points:</div>
+            <div class="info-value" id="wins">49</div>
+        </div>
+    </div>
+</div>
+<br>
+<div class="Profile_Content">
+    <div class="profile">
+        <div class="profile-header">
+            <img src="assets/Team-Images/Team_12.webp" alt="Player Picture" class="profile-pic">
+            <div class="profile-info">
+                <div class="profile-name">TanZERO</div>
+                <div class="profile-details">
+                    <div class="detail">
+                        <span class="label">Position:</span>
+                        <span class="value">Sub</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="details">
+        <div class="info-section">
+            <div class="info-label">Kills:</div>
+            <div class="info-value" id="killCount">19</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Assists:</div>
+            <div class="info-value" id="assistNumber">5</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Bomb Plant/Defuse:</div>
+            <div class="info-value" id="deaths">5</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Total Points:</div>
+            <div class="info-value" id="wins">97</div>
+        </div>
+    </div>
+</div>
+<br>
+<div class="Profile_Content">
+    <div class="profile">
+        <div class="profile-header">
+            <img src="assets/Team-Images/Team_12.webp" alt="Player Picture" class="profile-pic">
+            <div class="profile-info">
+                <div class="profile-name">FaiyazGamingFB</div>
+                <div class="profile-details">
+                    <div class="detail">
+                        <span class="label">Position:</span>
+                        <span class="value">Sub</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="details">
+        <div class="info-section">
+            <div class="info-label">Kills:</div>
+            <div class="info-value" id="killCount">0</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Assists:</div>
+            <div class="info-value" id="assistNumber">0</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Bomb Plant/Defuse:</div>
+            <div class="info-value" id="deaths">0</div>
+        </div>
+        <div class="info-section">
+            <div class="info-label">Total Points:</div>
+            <div class="info-value" id="wins">0</div>
+        </div>
+    </div>
+</div>
+
+
+<footer class="footer">
+
+    <div class="section footer-top">
+      <div class="container">
+
+        <div class="footer-brand">
+
+          <a href="index.html" class="logo">
+            <img src="./assets/images/logo.svg" width="150" height="73" loading="lazy" alt="">
+          </a>
+
+          <p class="footer-text"style="color: white;">
+            Let's start the new future of gaming
+          </p>
+        </div>
+
+        <div class="footer-list">
+
+          <p class="title footer-list-title has-after">Useful Links</p>
+
+          <ul>
+
+            <li>
+              <a href="Group_Stage.html" class="footer-link">Tournaments</a>
+            </li>
+
+            <li>
+              <a href="https://www.facebook.com/The.Broken.Empire007?mibextid=ZbWKwL" class="footer-link">Contact Us</a>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <div class="footer-list">
+
+          <p class="title footer-list-title has-after">Contact Us</p>
+
+          <div class="contact-item">
+            <span class="span">Location:</span>
+
+            <address class="contact-link"style="color: white;">
+             Bangladesh
+            </address>
+          </div>
+
+          <div class="contact-item">
+            <span class="span">Join Us:</span>
+
+            <a href="mailto:Info@unigine.com" class="contact-link"style="color: white;">ziaulislam1002@gmail.com</a>
+          </div>
+
+          <div class="contact-item">
+            <span class="span">Phone:</span>
+
+            <a href="tel:+12345678910" class="contact-link" style="color: white;">
+              +880 1402 061830</a>
+          </div>
+
+        </div>
+
+        <div class="footer-list">
+
+          <p class="title footer-list-title has-after">Message US</p>
+
+          <form action="./index.html" method="get" class="footer-form">
+            
+
+            <a href="https://www.facebook.com/The.Broken.Empire007?mibextid=ZbWKwL"  class="btn">Message me</a>
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+
+        <p class="copyright"style="color: white;">
+          &copy; 2024 The Broken Empire All Rights Reserved.
+        </p>
+
+      </div>
+    </div>
+
+</footer>
+
+
+
+
+
+  <!-- 
+    - #BACK TO TOP
+  -->
+
+  <a href="#top" class="back-top-btn" aria-label="back to top" data-back-top-btn>
+    <ion-icon name="arrow-up-outline" aria-hidden="true"></ion-icon>
+  </a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="animations.js"></script>
+<script src="profile.js"></script>
+
+</body>
+</html>

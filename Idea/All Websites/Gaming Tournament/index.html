@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 
+    - primary meta tags
+  -->
+  <title>GG Presents CODM Champions League!</title>
+  <meta name="title" content="CODM Championship!">
+  <meta name="description" content="This is an esports and gaming website">
+
+  <!-- 
+    - favicon
+  -->
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+
+  <!-- 
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700&family=Work+Sans:wght@600&display=swap"
+    rel="stylesheet">
+
+  <!-- 
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- 
+    - preload images
+  -->
+  <link rel="preload" as="image" href="./assets/images/hero-banner.png">
+  <link rel="preload" as="image" href="./assets/images/hero-banner-bg.png">
+
+  <style>
+/* Style for the toggle button */
+.toggle-btn {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Style for the table container */
+.table-container {
+  position: relative;
+  margin: 20px;
+}
+
+/* Style for the table wrapper */
+.table-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+/* Style for the table */
+#tables table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#tables th, #tables td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.hidden {
+  max-height: 0;
+}
+
+table {
+  border: 1px solid #ccc;
+  border-collapse: collapse;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  table-layout: fixed;
+}
+
+table caption {
+  font-size: 1.5em;
+  margin: .5em 0 .75em;
+}
+
+table tr {
+  background-color: #f8f8f8;
+  border: 1px solid #ddd;
+  padding: .35em;
+}
+
+table th,
+table td {
+  padding: .625em;
+  text-align: center;
+}
+
+table th {
+  font-size: .85em;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 600px) {
+  table {
+    border: 0;
+  }
+
+  table caption {
+    font-size: 1.3em;
+  }
+  
+  table thead {
+    border: none;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+  }
+  
+  table tr {
+    border-bottom: 3px solid #ddd;
+    display: block;
+    margin-bottom: .625em;
+  }
+  
+  table td {
+    border-bottom: 1px solid #ddd;
+    display: block;
+    font-size: .8em;
+    text-align: right;
+  }
+  
+  table td::before {
+    /*
+    * aria-label has no advantage, it won't be read inside a table
+    content: attr(aria-label);
+    */
+    content: attr(data-label);
+    float: left;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  
+  table td:last-child {
+    border-bottom: 0;
+  }
+}
+/* style.css */
+
+
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.team {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.team-info {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+}
+
+.team-pic {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 20px;
+}
+
+.team-details {
+    flex: 1;
+}
+
+.team-details h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.team-details p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #666;
+}
+
+#logo{
+  border-radius: 100px;
+}
+
+.openMatchDetailsBtn {
+      background-color: #00BAFA;
+      margin-left: 18%;
+      border-radius: 10px;
+      width: 150px;
+      padding: 10px;
+      cursor: pointer;
+      border: none;
+      color: white;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+
+    .openMatchDetailsBtn:hover {
+      background-color: #009ACD;
+    }
+
+    #matchDetailsModal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    #modal-content {
+      background-color: #fefefe;
+      margin: 10% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 80%;
+      max-width: 600px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .close {
+      color: #aaa;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: black;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .team-details {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .team-logo {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 10px;
+      border-radius: 50%;
+      border: 2px solid #ddd;
+    }
+
+    .team-details h2 {
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .stats {
+      list-style: none;
+      padding: 0;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .stats li {
+      margin-bottom: 5px;
+    }
+
+.countdown-container {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.2em;
+    width: 100%;
+
+}
+
+.countdown {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #e94560;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.5em;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive Styles */
+@media only screen and (max-width: 768px) {
+    .countdown-container {
+        margin-top: 20px;
+        font-size: 1em;
+    }
+}
+
+  </style>
+
+</head>
+
+<body id="top">
+
+  <!-- 
+    - #HEADER
+  -->
+
+  <header class="header active" data-header>
+    <div class="container">
+
+      <a href="#" class="logo">
+        <img src="./assets/images/logo.svg" width="110" height="53" alt="unigine home"
+        style="height: 100px; ">
+      </a>
+
+      <nav class="navbar" data-navbar>
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <a href="#home" class="navbar-link" data-nav-link>home</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="#tournament" class="navbar-link" data-nav-link>tournament</a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="https://www.facebook.com/The.Broken.Empire007?mibextid=ZbWKwL" class="navbar-link" data-nav-link>contact</a>
+          </li>
+
+        </ul>
+      </nav>
+
+
+      <button class="nav-toggle-btn" aria-label="toggle menu" data-nav-toggler>
+        <span class="line line-1"></span>
+        <span class="line line-2"></span>
+        <span class="line line-3"></span>
+      </button>
+
+    </div>
+  </header>
+
+
+
+
+
+  <main>
+    <article>
+
+      <!-- 
+        - #HERO
+      -->
+
+      <div class="hero has-before" id="home">
+        <div class="container">
+
+          <p class="section-subtitle">Enjoy The Game</p>
+
+          <h1 class="h1 title hero-title">Tournament Made For <br> SND Lovers!</h1>
+
+          <a href="#" class="btn" data-btn>Registeration Closed</a>
+
+          <div class="hero-banner">
+            <img src="./assets/images/hero-banner.png" width="850" height="414" alt="hero banner" class="w-100">
+
+            <img src="./assets/images/hero-banner-bg.png" alt="" class="hero-banner-bg">
+          </div>
+
+        </div>
+      </div>
+
+
+
+
+
+      <!-- 
+        - #UPCOMING
+      -->
+
+      <section class="section upcoming" aria-labelledby="upcoming-label" id="tournament">
+        <div class="container">
+
+          <h2 class="h2 section-title" data-reveal="bottom">
+            GG Presents<br> Call Of Duty <span class="span">Champions League</span>
+          </h2>
+
+          <p class="section-text" data-reveal="bottom">
+            12 Teams enter,1 Team leaves.
+          </p>
+
+
+          <div class="container">
+            <h2>Team Details</h2>
+            <div class="team-grid">
+                <!-- Team 1 -->
+                <div class="team">
+                    <div class="team-info">
+                        <img src="assets/Team-Images/Team_1.webp" alt="Team 1 Profile Pic" class="team-pic">
+                        <div class="team-details">
+                            <h3><a href="Team_1.html">Chailta</a></h3>
+                            <p>Players:06</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Team 2 -->
+                <div class="team">
+                  <div class="team-info">
+                      <img src="assets/Team-Images/Team_2.webp" alt="Team 1 Profile Pic" class="team-pic">
+                      <div class="team-details">
+                          <h3><a href="Team_2.html">Team of Death</a></h3>
+                          <p>Players:07</p>
+                      </div>
+                  </div>
+                </div>
+                <!-- Team 3 -->
+                <div class="team">
+                  <div class="team-info">
+                      <img src="assets/Team-Images/Team_3.webp" alt="Team 1 Profile Pic" class="team-pic">
+                      <div class="team-details">
+                          <h3><a href="Team_3.html">Quick Silver</a></h3>
+                          <p>Players:07</p>
+                      </div>
+                  </div>
+                </div>
+                <!-- Team 4 -->
+                <div class="team">
+                  <div class="team-info">
+                      <img src="assets/Team-Images/Team_5.webp" alt="Team 1 Profile Pic" class="team-pic">
+                      <div class="team-details">
+                          <h3><a href="Team_4.html">GG_XPredators</a></h3>
+                          <p>Players:07</p>
+                      </div>
+                  </div>
+                </div>
+                <!-- Team 5 -->
+                <div class="team">
+                  <div class="team-info">
+                      <img src="assets/Team-Images/Team_4.webp" alt="Team 1 Profile Pic" class="team-pic">
+                      <div class="team-details">
+                          <h3><a href="Team_5.html">Grumbling Gangsters 2.0</a></h3>
+                          <p>Players:07</p>
+                      </div>
+                  </div>
+                </div>
+                <!-- Team 6 -->
+                <div class="team">
+                  <div class="team-info">
+                      <img src="assets/Team-Images/Team_6.webp" alt="Team 1 Profile Pic" class="team-pic">
+                      <div class="team-details">
+                          <h3><a href="Team_6.html">Astral Celestials</a></h3>
+                          <p>Players:07</p>
+                      </div>
+                  </div>
+                </div>
+                <!-- Team 7 -->
+                <div class="team">
+                  <div class="team-info">
+                      <img src="assets/Team-Images/Team_7.webp" alt="Team 1 Profile Pic" class="team-pic">
+                      <div class="team-details">
+                          <h3><a href="Team_7.html">Ascends</a></h3>
+                          <p>Players:07</p>
+                      </div>
+                  </div>
+                </div>
+                <!-- Team 8 -->
+                <div class="team">
+                  <div class="team-info">
+                      <img src="assets/Team-Images/Team_8.png" alt="Team 1 Profile Pic" class="team-pic">
+                      <div class="team-details">
+                          <h3><a href="Team_8.html">The Underhand Warriors</a></h3>
+                          <p>Players:08</p>
+                      </div>
+                  </div>
+                </div>
+                <!-- Team 9 -->
+                <div class="team">
+                  <div class="team-info">
+                      <img src="assets/Team-Images/Team_9.webp" alt="Team 1 Profile Pic" class="team-pic">
+                      <div class="team-details">
+                          <h3><a href="Team_9.html">Hunters</a></h3>
+                          <p>Players:07</p>
+                      </div>
+                  </div>
+                </div>
+                <!-- Team 10 -->
+                <div class="team">
+                  <div class="team-info">
+                      <img src="assets/Team-Images/Team_10.webp" alt="Team 1 Profile Pic" class="team-pic">
+                      <div class="team-details">
+                          <h3><a href="Team_10.html">Mayhem</a></h3>
+                          <p>Players:06</p>
+                      </div>
+                  </div>
+                </div>
+                <!-- Team 11 -->
+                <div class="team">
+                  <div class="team-info">
+                      <img src="assets/Team-Images/Team_11.webp" alt="Team 1 Profile Pic" class="team-pic">
+                      <div class="team-details">
+                          <h3><a href="Team_11.html">Eclipse Titans</a></h3>
+                          <p>Players:07</p>
+                      </div>
+                  </div>
+                </div>
+                <!-- Team 12-->
+                <div class="team">
+                  <div class="team-info">
+                      <img src="assets/Team-Images/Team_12.webp" alt="Team 1 Profile Pic" class="team-pic">
+                      <div class="team-details">
+                          <h3><a href="Team_12.html">Mairala Force</a></h3>
+                          <p>Players:07</p>
+                      </div>
+                  </div>
+                </div>
+            </div>
+        </div>
+
+
+          <div style="height: 75px;">
+          </div>
+          <div style="justify-content: center;text-align: center; display: inline;" class="container">
+            <h2 class="container">To Check Group Info Click</h2>
+            <a href="Group_Stage.html" class="btn" style="left:45%;">Here</a>
+          </div>
+          <div style="justify-content: center;text-align: center; display: inline;" class="container">
+            <h2 class="container">To Check Player Info Click</h2>
+            <a href="Player_Ranking.html" class="btn" style="left:45%;">Here</a>
+          </div>
+         
+          <div style="justify-content: center;text-align: center; display: inline;" class="container">
+            <h2 class="container">To Check The Second Round</h2>
+            <a href="Higher_Lower_Bracket.html" class="btn" style="left:45%;">Here</a>
+          </div>
+
+          <div style="justify-content: center;text-align: center; display: inline;" class="container">
+            <h2 class="container">To Check Each Match Detail</h2>
+            <a href="Match_Details.html" class="btn" style="left:45%;">Here</a>
+          </div>
+        
+
+          <p class="section-subtitle" id="upcoming-label" data-reveal="bottom" style="font-size: xx-large;">
+            Upcoming Matches
+          </p>
+          <ol class="upcoming-list">
+<p class="section-subtitle" id="upcoming-label" data-reveal="bottom" style="font-size: xx-large;">
+              Final <br> Date 5th June
+</p>
+<!-- HBF -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_7.png" width="86" height="81" loading="lazy" alt="Grumbling Gangsters 2.0" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Ascends</h3>
+    <div class="card-meta">Final | Higher Bracket</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">3:0</time>
+    <time class="date" datetime="2024-05-05">10.00 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_5.webp" width="86" height="81" loading="lazy" alt="Hunters" class="card-banner" id="logo">
+    <h3 class="h3 card-title">GG_XPredators</h3>
+    <div class="card-meta">Final | Higher Bracket</div>
+  </div>
+</li>
+<div style="height: 50px;"></div>
+            
+
+<p class="section-subtitle" id="upcoming-label" data-reveal="bottom" style="font-size: xx-large;">
+  Final <br> Date 4th June
+</p>
+
+<!-- LBF -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_2.webp" width="86" height="81" loading="lazy" alt="Team of Death" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Team of Death</h3>
+    <div class="card-meta">Final | Lower Bracket</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">3:1</time>
+    <time class="date" datetime="2024-05-05">10.00 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_6.webp" width="86" height="81" loading="lazy" alt="Astral Celestials" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Astral Celestials</h3>
+    <div class="card-meta">Final | Lower Bracket</div>
+  </div>
+</li>
+<div style="height: 50px;"></div>
+
+
+<p class="section-subtitle" id="upcoming-label" data-reveal="bottom" style="font-size: xx-large;">
+  Semi Final <br> Date 3rd June
+</p>
+<!-- HSF1 -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_7.png" width="86" height="81" loading="lazy" alt="Grumbling Gangsters 2.0" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Ascends</h3>
+    <div class="card-meta">Semi Final | Higher Bracket</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">2:0</time>
+    <time class="date" datetime="2024-05-05">10.00 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_4.webp" width="86" height="81" loading="lazy" alt="Ascends" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Grumbling Gangsters 2.0</h3>
+    <div class="card-meta">Semi Final | Higher Bracket</div>
+  </div>
+</li>
+
+<!-- HSF2 -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_8.png" width="86" height="81" loading="lazy" alt="Team of Death" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Underhand Warriors</h3>
+    <div class="card-meta">Semi Final | Higher Bracket</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">1:2</time>
+    <time class="date" datetime="2024-05-05">11.30</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_5.webp" width="86" height="81" loading="lazy" alt="Hunters" class="card-banner" id="logo">
+    <h3 class="h3 card-title">GG_XPredators</h3>
+    <div class="card-meta">Semi Final | Higher Bracket</div>
+  </div>
+</li>
+<div style="height: 50px;"></div>
+
+<p class="section-subtitle" id="upcoming-label" data-reveal="bottom" style="font-size: xx-large;">
+  Semi Final <br> Date 3rd June
+</p>
+
+
+<!-- LSF1 -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_2.webp" width="86" height="81" loading="lazy" alt="Team of Death" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Team of Death</h3>
+    <div class="card-meta">Semi Final | Lower Bracket</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">2:0</time>
+    <time class="date" datetime="2024-05-05">10.30</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_9.webp" width="86" height="81" loading="lazy" alt="Hunters" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Hunters</h3>
+    <div class="card-meta">Semi Final | Lower Bracket</div>
+  </div>
+</li>
+
+<!-- LSF2 -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_6.webp" width="86" height="81" loading="lazy" alt="Astral Celestials" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Astral Celestials</h3>
+    <div class="card-meta">Semi Final | Lower Bracket</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">2:0</time>
+    <time class="date" datetime="2024-05-05">11.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_1.webp" width="86" height="81" loading="lazy" alt="Chailta" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Chailta</h3>
+    <div class="card-meta">Semi Final | Lower Bracket</div>
+  </div>
+</li>
+
+
+<p class="section-subtitle" id="upcoming-label" data-reveal="bottom" style="font-size: xx-large;">
+  Quarter Final <br> Date 1st June
+</p>
+
+
+<!-- QF1 -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_7.png" width="86" height="81" loading="lazy" alt="Grumbling Gangsters 2.0" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Ascends</h3>
+    <div class="card-meta">Quarter Final | Match 1</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">2:0</time>
+    <time class="date" datetime="2024-05-05">9.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_10.webp" width="86" height="81" loading="lazy" alt="Quick Silver" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Mayhem</h3>
+    <div class="card-meta">Quarter Final | Match 1</div>
+  </div>
+</li>
+
+<!-- QF2 -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_8.png" width="86" height="81" loading="lazy" alt="The Underhand Warriors" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Underhand Warriors</h3>
+    <div class="card-meta">Quarter Final | Match 2</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">2:1</time>
+    <time class="date" datetime="2024-05-05">10.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_11.webp" width="86" height="81" loading="lazy" alt="GG_XPREDATORS" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Eclipse Titans</h3>
+    <div class="card-meta">Quarter Final | Match 2</div>
+  </div>
+</li>
+
+<!-- QF3 -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_4.webp" width="86" height="81" loading="lazy" alt="Ascends" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Grumbling Gangsters 2.0</h3>
+    <div class="card-meta">Quarter Final | Match 3</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">2:0</time>
+    <time class="date" datetime="2024-05-05">11.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_12.webp" width="86" height="81" loading="lazy" alt="Chailta" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Mairala Force</h3>
+    <div class="card-meta">Quarter Final | Match 3</div>
+  </div>
+</li>
+
+<!-- Qf4 -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_5.webp" width="86" height="81" loading="lazy" alt="Team of Death" class="card-banner" id="logo">
+    <h3 class="h3 card-title">GG_XPredators</h3>
+    <div class="card-meta">Quarter Final | Match 4</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">2:0</time>
+    <time class="date" datetime="2024-05-05">12.30 AM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_3.webp" width="86" height="81" loading="lazy" alt="Team Mairala" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Quick Silver</h3>
+    <div class="card-meta">Quarter Final | Match 4</div>
+  </div>
+</li>
+
+
+
+
+<!-- Match 1: Grumbling Gangsters 2.0 vs Hunters -->
+<p class="section-subtitle" id="upcoming-label" data-reveal="bottom" style="font-size: xx-large;">
+  Round 1 <br> Date 25th May
+</p>
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_4.webp" width="86" height="81" loading="lazy" alt="Grumbling Gangsters 2.0" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Grumbling Gangsters 2.0</h3>
+    <div class="card-meta">Group A | Match 1</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">5:0</time>
+    <time class="date" datetime="2024-05-01">10.00 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_9.webp" width="86" height="81" loading="lazy" alt="Hunters" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Hunters</h3>
+    <div class="card-meta">Group A | Match 1</div>
+  </div>
+</li>
+
+<!-- Match 2: Mayhem vs Astral Celestials -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_10.webp" width="86" height="81" loading="lazy" alt="Mayhem" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Mayhem</h3>
+    <div class="card-meta">Group A | Match 2</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">0:0</time>
+    <time class="date" datetime="2024-05-01">10.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_6.webp" width="86" height="81" loading="lazy" alt="Astral Celestials" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Astral Celestials</h3>
+    <div class="card-meta">Group A | Match 2</div>
+  </div>
+</li>
+
+<!-- Match 3: Chailta vs Team Mairala -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_1.webp" width="86" height="81" loading="lazy" alt="Chailta" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Chailta</h3>
+    <div class="card-meta">Group B | Match 6</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">0:5</time>
+    <time class="date" datetime="2024-05-01">11.00 AM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_12.webp" width="86" height="81" loading="lazy" alt="Team Mairala" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Mairala Force</h3>
+    <div class="card-meta">Group B | Match 6</div>
+  </div>
+</li>
+
+<!-- Match 4: Team of Death vs The Underhand Warriors -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_2.webp" width="86" height="81" loading="lazy" alt="Team of Death" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Team of Death</h3>
+    <div class="card-meta">Group B | Match 4</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">5:1</time>
+    <time class="date" datetime="2024-05-01">11.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_8.png" width="86" height="81" loading="lazy" alt="The Underhand Warriors" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Underhand Warriors</h3>
+    <div class="card-meta">Group B | Match 4</div>
+  </div>
+</li>
+
+
+<!-- Match 5: GG_XPREDATORS vs Ascends -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_5.webp" width="86" height="81" loading="lazy" alt="GG_XPREDATORS" class="card-banner" id="logo">
+    <h3 class="h3 card-title">GG_XPREDATORS</h3>
+    <div class="card-meta">Group B | Match 5</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">2:5</time>
+    <time class="date" datetime="2024-05-01">12.00 AM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_7.png" width="86" height="81" loading="lazy" alt="Ascends" class="card-banner" id="logo" >
+    <h3 class="h3 card-title">Ascends</h3>
+    <div class="card-meta">Group B | Match 5</div>
+  </div>
+</li> 
+
+<!-- Match 6: Quick Silver vs Eclipse Titans -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_3.webp" width="86" height="81" loading="lazy" alt="Quick Silver" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Quick Silver</h3>
+    <div class="card-meta">Group A | Match 3</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">5:3</time>
+    <time class="date" datetime="2024-05-01">12.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_11.webp" width="86" height="81" loading="lazy" alt="Eclipse Titans" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Eclipse Titans</h3>
+    <div class="card-meta">Group A | Match 3</div>
+  </div>
+</li>
+<p class="section-subtitle" id="upcoming-label" data-reveal="bottom" style="font-size: xx-large;">
+  Round 2 <br> Date 26th May
+</p>
+
+<!-- Match 7: Team of Death vs GG_XPREDATORS -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_2.webp" width="86" height="81" loading="lazy" alt="Team of Death" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Team of Death</h3>
+    <div class="card-meta">Group B | Match 7</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">0:5</time>
+    <time class="date" datetime="2024-05-02">10.00 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_5.webp" width="86" height="81" loading="lazy" alt="GG_XPREDATORS" class="card-banner" id="logo">
+    <h3 class="h3 card-title">GG_XPREDATORS</h3>
+    <div class="card-meta">Group B | Match 7</div>
+  </div>
+</li>
+<!-- Match 8: Hunters vs Quick Silver -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_9.webp" width="86" height="81" loading="lazy" alt="Hunters" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Hunters</h3>
+    <div class="card-meta">Group A | Match 8</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">0:5</time>
+    <time class="date" datetime="2024-05-02">10.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_3.webp" width="86" height="81" loading="lazy" alt="Quick Silver" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Quick Silver</h3>
+    <div class="card-meta">Group A | Match 8</div>
+  </div>
+</li>
+
+<!-- Match 9: Astral Celestials vs Eclipse Titans -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_6.webp" width="86" height="81" loading="lazy" alt="Astral Celestials" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Astral Celestials</h3>
+    <div class="card-meta">Group A | Match 9</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">1:5</time>
+    <time class="date" datetime="2024-05-02">11.00 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_11.webp" width="86" height="81" loading="lazy" alt="Eclipse Titans" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Eclipse Titans</h3>
+    <div class="card-meta">Group A | Match 9</div>
+  </div>
+</li>
+
+<!-- Match 10: The Underhand Warriors vs Chalta -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_8.png" width="86" height="81" loading="lazy" alt="The Underhand Warriors" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Underhand Warriors</h3>
+    <div class="card-meta">Group B | Match 10</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">5:2</time>
+    <time class="date" datetime="2024-05-02">11.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_1.webp" width="86" height="81" loading="lazy" alt="Ascends" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Chalta</h3>
+    <div class="card-meta">Group B | Match 10</div>
+  </div>
+</li>
+
+<!-- Match 11: Mairala vs Ascends -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_12.webp" width="86" height="81" loading="lazy" alt="GG_XPREDATORS" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Mairala Force</h3>
+    <div class="card-meta">Group B | Match 11</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">0:5</time>
+    <time class="date" datetime="2024-05-02">12.30 AM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_7.png" width="86" height="81" loading="lazy" alt="Chailta" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Ascends</h3>
+    <div class="card-meta">Group B | Match 11</div>
+  </div>
+</li>
+<p class="section-subtitle" id="upcoming-label" data-reveal="bottom" style="font-size: xx-large;">
+  Round 3 <br> Date 28th May
+</p>
+
+<!-- Match 12: Mayhem vs Quick Silver -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_10.webp" width="86" height="81" loading="lazy" alt="Mayhem" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Mayhem</h3>
+    <div class="card-meta">Group A | Match 12</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">5:1</time>
+    <time class="date" datetime="2024-05-03">9.00 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_3.webp" width="86" height="81" loading="lazy" alt="Quick Silver" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Quick Silver</h3>
+    <div class="card-meta">Group A | Match 12</div>
+  </div>
+</li>
+
+<!-- Match 13: Grumbling Gangsters 2.0 vs Mayhem -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_4.webp" width="86" height="81" loading="lazy" alt="Grumbling Gangsters 2.0" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Grumbling Gangsters 2.0</h3>
+    <div class="card-meta">Group A | Match 13</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">2:5</time>
+    <time class="date" datetime="2024-05-02">09.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_10.webp" width="86" height="81" loading="lazy" alt="Mayhem" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Mayhem</h3>
+    <div class="card-meta">Group A | Match 13</div>
+  </div>
+</li>
+
+<!-- Match 14: Grumbling Gangsters 2.0 vs Astral Celestials -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_4.webp" width="86" height="81" loading="lazy" alt="Grumbling Gangsters 2.0" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Grumbling Gangsters 2.0</h3>
+    <div class="card-meta">Group A | Match 14</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">5:3</time>
+    <time class="date" datetime="2024-05-03">10.00 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_6.webp" width="86" height="81" loading="lazy" alt="Astral Celestials" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Astral Celestials</h3>
+    <div class="card-meta">Group A | Match 14</div>
+  </div>
+</li>
+
+<!-- Match 15: GG_XPREDATORS vs Chailta -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_5.webp" width="86" height="81" loading="lazy" alt="GG_XPREDATORS" class="card-banner" id="logo">
+    <h3 class="h3 card-title">GG_XPREDATORS</h3>
+    <div class="card-meta">Group B | Match 15</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">5:0</time>
+    <time class="date" datetime="2024-05-03">10.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_1.webp" width="86" height="81" loading="lazy" alt="Chailta" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Chailta</h3>
+    <div class="card-meta">Group B | Match 15</div>
+  </div>
+</li>
+
+<!-- Match 16: Hunters vs Eclipse Titans -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_9.webp" width="86" height="81" loading="lazy" alt="Hunters" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Hunters</h3>
+    <div class="card-meta">Group A | Match 16</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">4:5</time>
+    <time class="date" datetime="2024-05-03">11.00 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_11.webp" width="86" height="81" loading="lazy" alt="Eclipse Titans" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Eclipse Titans</h3>
+    <div class="card-meta">Group A | Match 16</div>
+  </div>
+</li>
+
+<!-- Match 17: Team of Death vs Ascends -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_2.webp" width="86" height="81" loading="lazy" alt="Team of Death" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Team of Death</h3>
+    <div class="card-meta">Group B | Match 17</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">1:5</time>
+    <time class="date" datetime="2024-05-03">11.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_7.png" width="86" height="81" loading="lazy" alt="Ascends" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Ascends</h3>
+    <div class="card-meta">Group B | Match 17</div>
+  </div>
+</li>
+
+<!-- Match 18: The Underhand Warriors vs Team Mairala -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_8.png" width="86" height="81" loading="lazy" alt="The Underhand Warriors" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Underhand Warriors</h3>
+    <div class="card-meta">Group B | Match 18</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">2:5</time>
+    <time class="date" datetime="2024-05-03">12.00 AM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_12.webp" width="86" height="81" loading="lazy" alt="Team Mairala" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Mairala Force</h3>
+    <div class="card-meta">Group B | Match 18</div>
+  </div>
+</li>
+<p class="section-subtitle" id="upcoming-label" data-reveal="bottom" style="font-size: xx-large;">
+  Round 4 <br> Date 29th May
+</p>
+
+
+
+<!-- Match 20: Team of Death vs Chailta -->
+<li class="upcoming-item">
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_1.webp" width="86" height="81" loading="lazy" alt="Chailta" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Chailta</h3>
+    <div class="card-meta">Group B | Match 20</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">4:5</time>
+    <time class="date" datetime="2024-05-04">10.00 PM</time>
+  </div>
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_2.webp" width="86" height="81" loading="lazy" alt="Team of Death" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Team of Death</h3>
+    <div class="card-meta">Group B | Match 20</div>
+  </div>
+</li>
+
+<!-- Match 21: The Underhand Warriors vs Ascends -->
+<li class="upcoming-item">
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_7.png" width="86" height="81" loading="lazy" alt="Ascends" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Ascends</h3>
+    <div class="card-meta">Group B | Match 21</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">5:0</time>
+    <time class="date" datetime="2024-05-04">10.30 PM</time>
+  </div>
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_8.png" width="86" height="81" loading="lazy" alt="The Underhand Warriors" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Underhand Warriors</h3>
+    <div class="card-meta">Group B | Match 21</div>
+  </div>
+</li>
+
+<!-- Match 22: Hunters vs Astral Celestials -->
+<li class="upcoming-item">
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_6.webp" width="86" height="81" loading="lazy" alt="Astral Celestials" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Astral Celestials</h3>
+    <div class="card-meta">Group A | Match 22</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">5:2</time>
+    <time class="date" datetime="2024-05-04">11.00 PM</time>
+  </div>
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_9.webp" width="86" height="81" loading="lazy" alt="Hunters" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Hunters</h3>
+    <div class="card-meta">Group A | Match 22</div>
+  </div>
+</li>
+
+<!-- Match 23: Grumbling Gangsters 2.0 vs Quick Silver -->
+<li class="upcoming-item">
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_3.webp" width="86" height="81" loading="lazy" alt="Mayhem" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Quick Silver</h3>
+    <div class="card-meta">Group A | Match 23</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">2:5</time>
+    <time class="date" datetime="2024-05-04">11.30 PM</time>
+  </div>
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_4.webp" width="86" height="81" loading="lazy" alt="Grumbling Gangsters 2.0" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Grumbling Gangsters 2.0</h3>
+    <div class="card-meta">Group A | Match 23</div>
+  </div>
+</li>
+
+<!-- Match 24: Mayhem vs Eclipse Titans -->
+<li class="upcoming-item">
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_11.webp" width="86" height="81" loading="lazy" alt="Quick Silver" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Eclipse Titans</h3>
+    <div class="card-meta">Group A | Match 24</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">3:5</time>
+    <time class="date" datetime="2024-05-04">12.00 AM</time>
+  </div>
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_10.webp" width="86" height="81" loading="lazy" alt="Mayhem" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Mayhem</h3>
+    <div class="card-meta">Group A | Match 24</div>
+  </div>
+</li>
+<!-- Match 19: GG_XPREDATORS vs Team Mairala -->
+<li class="upcoming-item">
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_12.webp" width="86" height="81" loading="lazy" alt="Team Mairala" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Mairala Force</h3>
+    <div class="card-meta">Group B | Match 19</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">2:5</time>
+    <time class="date" datetime="2024-05-04">12.30 AM</time>
+  </div>
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_5.webp" width="86" height="81" loading="lazy" alt="GG_XPREDATORS" class="card-banner" id="logo">
+    <h3 class="h3 card-title">GG_XPREDATORS</h3>
+    <div class="card-meta">Group B | Match 19</div>
+  </div>
+</li>
+<p class="section-subtitle" id="upcoming-label" data-reveal="bottom" style="font-size: xx-large;">
+  Round <br> 5 Date 30th May
+</p>
+
+<!-- Match 25: Ascends vs Chailta -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_7.png" width="86" height="81" loading="lazy" alt="Ascends" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Ascends</h3>
+    <div class="card-meta">Group B | Match 25</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">5:0</time>
+    <time class="date" datetime="2024-05-05">09.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_1.webp" width="86" height="81" loading="lazy" alt="Chailta" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Chailta</h3>
+    <div class="card-meta">Group B | Match 25</div>
+  </div>
+</li>
+
+<!-- Match 26: The Underhand Warriors vs GG_XPREDATORS -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_8.png" width="86" height="81" loading="lazy" alt="The Underhand Warriors" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Underhand Warriors</h3>
+    <div class="card-meta">Group B | Match 26</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">0:5</time>
+    <time class="date" datetime="2024-05-05">10.00 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_5.webp" width="86" height="81" loading="lazy" alt="GG_XPREDATORS" class="card-banner" id="logo">
+    <h3 class="h3 card-title">GG_XPREDATORS</h3>
+    <div class="card-meta">Group B | Match 26</div>
+  </div>
+</li>
+
+<!-- Match 27: Team of Death vs Team Mairala -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_2.webp" width="86" height="81" loading="lazy" alt="Team of Death" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Team of Death</h3>
+    <div class="card-meta">Group B | Match 27</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">2:5</time>
+    <time class="date" datetime="2024-05-05">10.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_12.webp" width="86" height="81" loading="lazy" alt="Team Mairala" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Mairala Force</h3>
+    <div class="card-meta">Group B | Match 27</div>
+  </div>
+</li>
+
+<!-- Match 28: Grumbling Gangsters 2.0 vs Eclipse Titans -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_4.webp" width="86" height="81" loading="lazy" alt="Grumbling Gangsters 2.0" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Grumbling Gangsters 2.0</h3>
+    <div class="card-meta">Group A | Match 28</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">5:2</time>
+    <time class="date" datetime="2024-05-05">11.00 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_11.webp" width="86" height="81" loading="lazy" alt="Quick Silver" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Eclipse Titans</h3>
+    <div class="card-meta">Group A | Match 28</div>
+  </div>
+</li>
+
+<!-- Match 29: Astral Celestials vs Quick Silver -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_6.webp" width="86" height="81" loading="lazy" alt="Mayhem" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Astral Celestials</h3>
+    <div class="card-meta">Group A | Match 29</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">0:5</time>
+    <time class="date" datetime="2024-05-05">11.30 PM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_3.webp" width="86" height="81" loading="lazy" alt="Grumbling Gangsters 2.0" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Quick Silver</h3>
+    <div class="card-meta">Group A | Match 29</div>
+  </div>
+</li>
+
+<!-- Match 30: Hunters vs Mayhem -->
+<li class="upcoming-item">
+  <div class="upcoming-card left has-before" data-reveal="left">
+    <img src="assets/Team-Images/Team_9.webp" width="86" height="81" loading="lazy" alt="Hunters" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Hunters</h3>
+    <div class="card-meta">Group A | Match 30</div>
+  </div>
+  <div class="upcoming-time" data-reveal="bottom">
+    <time class="time" datetime="10:00">4:5</time>
+    <time class="date" datetime="2024-05-05">12.00 AM</time>
+  </div>
+  <div class="upcoming-card right has-before" data-reveal="right">
+    <img src="assets/Team-Images/Team_10.webp" width="86" height="81" loading="lazy" alt="Astral Celestials" class="card-banner" id="logo">
+    <h3 class="h3 card-title">Mayhem</h3>
+    <div class="card-meta">Group A | Match 30</div>
+  </div>
+</li>
+
+
+
+          </ol>
+        </div>
+      </section>
+    </article>
+  </main>
+  
+  
+
+  
+
+  <!-- 
+    - #FOOTER
+  -->
+
+  <footer class="footer">
+
+    <div class="section footer-top">
+      <div class="container">
+
+        <div class="footer-brand">
+
+          <a href="#" class="logo">
+            <img src="./assets/images/logo.svg" width="150" height="73" loading="lazy" alt="Unigine logo">
+          </a>
+
+          <p class="footer-text">
+            Let's start the new future of gaming
+          </p>
+        </div>
+
+        <div class="footer-list">
+
+          <p class="title footer-list-title has-after">Useful Links</p>
+
+          <ul>
+
+            <li>
+              <a href="Group_Stage.html" class="footer-link">Tournaments</a>
+            </li>
+
+            <li>
+              <a href="https://www.facebook.com/The.Broken.Empire007?mibextid=ZbWKwL" class="footer-link">Contact Us</a>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <div class="footer-list">
+
+          <p class="title footer-list-title has-after">Contact Us</p>
+
+          <div class="contact-item">
+            <span class="span">Location:</span>
+
+            <address class="contact-link">
+             Bangladesh
+            </address>
+          </div>
+
+          <div class="contact-item">
+            <span class="span">Join Us:</span>
+
+            <a href="mailto:Info@unigine.com" class="contact-link">ziaulislam1002@gmail.com</a>
+          </div>
+
+          <div class="contact-item">
+            <span class="span">Phone:</span>
+
+            <a href="tel:+12345678910" class="contact-link">
+              +880 1402 061830</a>
+          </div>
+
+        </div>
+
+        <div class="footer-list">
+
+          <p class="title footer-list-title has-after">Message US</p>
+
+          <form action="./index.html" method="get" class="footer-form">
+            
+
+            <a href="https://www.facebook.com/The.Broken.Empire007?mibextid=ZbWKwL"  class="btn">Message me</a>
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+
+        <p class="copyright">
+          &copy; 2024 The Broken Empire All Rights Reserved.
+        </p>
+
+      </div>
+    </div>
+
+  </footer>
+
+
+
+
+
+  <!-- 
+    - #BACK TO TOP
+  -->
+
+  <a href="#top" class="back-top-btn" aria-label="back to top" data-back-top-btn>
+    <ion-icon name="arrow-up-outline" aria-hidden="true"></ion-icon>
+  </a>
+
+
+
+
+
+  <!-- 
+    - #CUSTOM CURSOR
+  -->
+
+
+
+
+  <!-- 
+    - custom js link
+  -->
+  <script src="./assets/js/script.js"></script>
+
+  <!-- 
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    function toggleTable(groupId) {
+  var tableWrapper = document.getElementById(groupId);
+  var table = tableWrapper.querySelector('table');
+  table.classList.toggle("hidden");
+  if (table.classList.contains("hidden")) {
+    tableWrapper.style.maxHeight = "0";
+  } else {
+    tableWrapper.style.maxHeight = table.scrollHeight + "px";
+  }
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const countdownElements = document.querySelectorAll('.countdown');
+    countdownElements.forEach(el => {
+        const endTime = new Date(el.getAttribute('data-time')).getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const timeLeft = endTime - now;
+
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+            if (timeLeft < 0) {
+                el.innerHTML = "Match Started!";
+            } else {
+                el.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    });
+});
+
+
+
+
+  </script>
+
+</body>
+
+</html>
